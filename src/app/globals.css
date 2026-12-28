@@ -1,0 +1,46 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-primary: #632C40;
+  --color-primary-hover: #502234;
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-soft: #F3E8EC;
+  --color-accent: #AD9170;
+  --color-foreground: #262326;
+  --color-muted: #70666A;
+  --color-border: #E7DDE1;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: Manrope, system-ui, "Segoe UI", sans-serif;
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: var(--color-primary);
+    background: var(--color-soft);
+  }
+}
