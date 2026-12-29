@@ -1,0 +1,202 @@
+/* Keep anchor navigation native and limit these scroll rules to the public homepage. */
+.homepage {
+  --anchor-gap: 5.5rem;
+  --entry-distance: 12px;
+  --hover-lift: -2px;
+}
+
+@media (min-width: 40rem) {
+  .homepage {
+    --anchor-gap: 6.25rem;
+    --entry-distance: 18px;
+  }
+}
+
+.homepage :is(main, section, figure)[id] {
+  scroll-margin-top: var(--anchor-gap);
+}
+
+.homepage[data-scrolled] header {
+  background-color: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+
+.homepage summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (width < 64rem) {
+  /* The native disclosure also works before hydration and with scripting disabled. */
+  .homepage details:not([open]) + nav {
+    visibility: hidden;
+    pointer-events: none;
+    interactivity: inert;
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  @media (scripting: none) {
+    .homepage header {
+      position: relative;
+    }
+  }
+}
+
+.theme-option input:checked ~ span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.theme-option input:focus-visible + .theme-sample {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.theme-option input:not(:checked) + .theme-sample {
+  opacity: 0.87;
+}
+
+@keyframes homepage-enter {
+  from {
+    opacity: var(--entry-opacity, 0.74);
+    transform: translateY(var(--entry-distance));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.homepage) {
+    scroll-behavior: smooth;
+  }
+
+  .homepage :is(a, summary) {
+    transition: color var(--motion-fast), background-color var(--motion-standard);
+  }
+
+  .homepage header {
+    transition: background-color var(--motion-standard), box-shadow var(--motion-standard);
+  }
+
+  @media (width < 64rem) {
+    .homepage #site-nav {
+      transition: transform var(--motion-panel) var(--ease-enter),
+        opacity var(--motion-standard), visibility 0s;
+    }
+
+    .homepage details[open] + #site-nav:focus-within {
+      transition: none;
+    }
+
+    .homepage details:not([open]) + #site-nav {
+      transition-duration: var(--motion-standard), var(--motion-fast), 0s;
+      /* Only let the closing links fade while the browser can make them inert. */
+      @supports (interactivity: inert) {
+        transition-delay: 0s, 0s, var(--motion-fast);
+      }
+    }
+  }
+
+  .hero-copy > * {
+    animation: homepage-enter var(--motion-hero) var(--ease-enter) var(--delay, 0s) backwards;
+  }
+
+  .hero-copy h1 {
+    --entry-opacity: 1;
+    --entry-distance: 6px;
+  }
+
+  .hero-copy h1 + p {
+    --delay: var(--motion-stagger);
+  }
+
+  .hero-copy > div,
+  .hero-copy > p:last-child {
+    --delay: calc(2 * var(--motion-stagger));
+  }
+
+  /* Only start the animation on entry. Never hide elements waiting for an observer. */
+  .homepage [data-entered] {
+    animation: homepage-enter var(--motion-reveal) var(--ease-enter) var(--delay, 0s) backwards;
+  }
+
+  /* On tall screens the preview is above the fold. Start it with the hero. */
+  @media (min-height: 46rem) {
+    .homepage [data-reveal="dashboard"] {
+      animation: homepage-enter var(--motion-hero) var(--ease-enter) backwards;
+    }
+  }
+
+  .homepage [data-reveal="dashboard"] {
+    --entry-opacity: 0.86;
+    --motion-reveal: var(--motion-hero);
+  }
+
+  @media (min-width: 48rem) {
+    :is(.feature-grid, .preview-group) > :nth-child(3n + 2) {
+      --delay: var(--motion-stagger);
+    }
+
+    :is(.feature-grid, .preview-group) > :nth-child(3n) {
+      --delay: calc(2 * var(--motion-stagger));
+    }
+  }
+
+  /* A keyboard or fragment jump should never have to wait for an entrance. */
+  .homepage :is([data-entered], .hero-copy > *):focus-within,
+  .homepage [data-reveal]:target,
+  .homepage section:target [data-entered]:is(h2, :has(h2)) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+  .homepage .homepage-action {
+    transition: transform var(--motion-fast) var(--ease-enter),
+      background-color var(--motion-standard), box-shadow var(--motion-standard);
+  }
+
+  .homepage-action svg {
+    transition: transform var(--motion-standard) var(--ease-enter);
+  }
+
+  .feature-grid > div {
+    transition: translate var(--motion-standard) var(--ease-enter),
+      box-shadow var(--motion-standard), border-color var(--motion-standard);
+  }
+
+  .theme-sample {
+    transition: opacity var(--motion-panel), box-shadow var(--motion-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .homepage-action:hover {
+      transform: translateY(var(--hover-lift));
+      box-shadow: var(--shadow-preview);
+    }
+
+    .homepage-action:hover svg {
+      transform: translateX(4px);
+    }
+
+    .feature-grid > div:hover {
+      translate: 0 var(--hover-lift);
+      box-shadow: var(--shadow-preview);
+      border-color: var(--color-accent);
+    }
+
+    .wedding-photo img {
+      transition: transform var(--motion-hero) var(--ease-enter);
+    }
+
+    .wedding-photo:hover img {
+      transform: scale(1.035);
+    }
+
+    .theme-option:hover .theme-sample {
+      box-shadow: var(--shadow-card);
+    }
+  }
+
+  .homepage-action:active {
+    transform: scale(0.98);
+    box-shadow: none;
+  }
+}
