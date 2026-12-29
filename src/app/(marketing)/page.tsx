@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPageSession } from "@/server/auth/current-user";
 import "./homepage.css";
 import { HomepageMotion } from "./homepage-motion";
 import { DashboardPreview } from "./dashboard-preview";
@@ -14,7 +15,13 @@ export const metadata: Metadata = {
   icons: { icon: "/homepage/monogram.svg" },
 };
 
-function Hero() {
+function PlanningLink({ signedIn }: { signedIn: boolean }) {
+  return signedIn
+    ? <ActionLink href="#workspace">Preview the workspace</ActionLink>
+    : <ActionLink href="/signup">Start Planning</ActionLink>;
+}
+
+function Hero({ signedIn }: { signedIn: boolean }) {
   return (
     <section className="px-4 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-28">
       <div className="hero-copy mx-auto max-w-4xl text-center">
@@ -29,7 +36,7 @@ function Hero() {
           Plan every celebration, manage every guest and bring your family together, all in one beautifully organized place.
         </p>
         <div className="mb-4 flex flex-col justify-center gap-4 sm:flex-row">
-          <ActionLink href="#workspace">Explore the workspace</ActionLink>
+          <PlanningLink signedIn={signedIn} />
           <ActionLink href="#how-it-works" secondary>See how it works</ActionLink>
         </div>
         <p className="text-[13px] leading-5 text-copy">Private planning · Shared family tasks · Guest RSVPs</p>
@@ -39,7 +46,7 @@ function Hero() {
   );
 }
 
-function Closing() {
+function Closing({ signedIn }: { signedIn: boolean }) {
   return (
     <section data-reveal="" className="bg-blush/30 px-4 py-16 text-center sm:px-8 sm:py-20">
       <h2 className="mb-6 text-hero">
@@ -49,7 +56,7 @@ function Closing() {
       <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-copy">
         Bring your people, plans and celebrations together. Give yourselves more room to enjoy the wedding you’ve been dreaming about.
       </p>
-      <ActionLink href="#workspace">Preview the workspace</ActionLink>
+      <PlanningLink signedIn={signedIn} />
     </section>
   );
 }
@@ -84,15 +91,17 @@ function Footer() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await getPageSession();
+  const signedIn = session.status === "authenticated";
   return (
     <div id="top" className="homepage text-sm leading-[1.57] antialiased">
       <HomepageMotion />
       <span aria-hidden="true" data-page-start="" className="pointer-events-none absolute top-0 size-px" />
       <a className="sr-only z-20 rounded-lg bg-surface p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#main">Skip to content</a>
-      <Header />
+      <Header session={session} />
       <main id="main" tabIndex={-1}>
-        <Hero />
+        <Hero signedIn={signedIn} />
         <Planning />
         <Features />
         <Family />
@@ -100,7 +109,7 @@ export default function HomePage() {
         <Journey />
         <Themes />
         <Privacy />
-        <Closing />
+        <Closing signedIn={signedIn} />
       </main>
       <Footer />
     </div>

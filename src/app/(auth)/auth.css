@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .auth-enter {
+    animation: auth-enter var(--motion-reveal) var(--ease-enter) both;
+  }
+
+  @keyframes auth-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

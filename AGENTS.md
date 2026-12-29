@@ -1,6 +1,12 @@
 # Make My Marriage
 
-Indian wedding workspace for couples, families and trusted organisers. Guests participate through private links without accounts. This checkout starts with a temporary homepage only.
+Indian wedding workspace for couples, families and trusted organisers. Guests participate through private links without accounts.
+
+## Project progress
+
+- Read [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) before starting feature work. Check the current code and Git state before relying on recorded progress.
+- Whenever a major feature or milestone is built, update that file in the same change before handoff. Append a dated entry for a new milestone or update the existing entry as the feature progresses. Preserve earlier milestones and refresh the current phase and remaining work.
+- Record what works, what was verified and any important gaps. Distinguish implemented work from committed or deployed work. Include a commit reference only when it exists. Keep routine edits out of the log and never include credentials or personal data.
 
 ## Before editing
 

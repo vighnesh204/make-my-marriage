@@ -1,0 +1,367 @@
+import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
+import { registerHooks } from "node:module";
+import { test } from "node:test";
+import mongoose from "mongoose";
+
+// Node's native TypeScript runner needs the same source aliases as Next.
+const src = new URL("../../src/", import.meta.url);
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "next/server") return next("next/server.js", context);
+    if (specifier.startsWith("@/")) {
+      return next(new URL(specifier.slice(2) + ".ts", src).href, context);
+    }
+    if (context.parentURL?.startsWith(src.href) && specifier.startsWith(".")) {
+      return next(specifier + ".ts", context);
+    }
+    return next(specifier, context);
+  },
+});
+
+const { POST } = await import("@/app/api/auth/signup/route");
+const { POST: login } = await import("@/app/api/auth/login/route");
+const { hashPassword } = await import("@/server/auth/password");
+const { User } = await import("@/modules/auth/user.model");
+const { Session } = await import("@/modules/auth/session.model");
+const { NextRequest } = await import("next/server");
+const { GET: me } = await import("@/app/api/auth/me/route");
+const { POST: logout } = await import("@/app/api/auth/logout/route");
+const { resolveSession } = await import("@/modules/auth/session.service");
+const { createSession } = await import("@/server/auth/session");
+const origin = "https://test.invalid";
+process.env.NEXT_PUBLIC_APP_URL = origin;
+process.env.MONGODB_URI = "mongodb://test.invalid/signup_test";
+process.env.SESSION_HMAC_KEY = randomBytes(32).toString("hex");
+process.env.NODE_ENV = "production";
+
+const valid = { name: "  Test User ", email: " Example@TEST.invalid ", password: "a long test passphrase" };
+
+function post(input, headers = {}, handler = POST) {
+  const path = handler === login ? "/api/auth/login" : "/api/auth/signup";
+  return handler(new Request(origin + path, {
+    method: "POST",
+    headers: { origin, host: "test.invalid", "content-type": "application/json", ...headers },
+    body: typeof input === "string" ? input : JSON.stringify(input),
+  }));
+}
+
+test("rejects foreign requests and invalid bodies before database access", async (t) => {
+  const connect = t.mock.method(mongoose, "connect", () => { throw new Error("Unexpected connection"); });
+  for (const headers of [{ origin: "https://other.invalid" }, { host: "other.invalid" }, { origin: "null" }]) {
+    assert.equal((await post(valid, headers)).status, 403);
+  }
+  for (const input of ["{", "x".repeat(8193), { ...valid, role: "Admin" },
+    { ...valid, email: "bad" }, { ...valid, name: " " }, { ...valid, password: "short" }]) {
+    const response = await post(input);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error.code, "VALIDATION_ERROR");
+    assert.equal(response.headers.has("set-cookie"), false);
+  }
+  assert.equal(connect.mock.callCount(), 0);
+});
+
+test("creates the account and session together and exposes only the public fields", async (t) => {
+  t.mock.method(mongoose, "connect", async () => mongoose);
+  const transaction = {};
+  t.mock.method(mongoose.connection, "transaction", (work) => work(transaction));
+  t.mock.method(User, "init", async () => {});
+  t.mock.method(Session, "init", async () => {});
+  const lookup = t.mock.method(User, "exists", async () => false);
+  const users = t.mock.method(User.prototype, "save", async function () { return this; });
+  const sessions = t.mock.method(Session.prototype, "save", async function () { return this; });
+
+  const response = await post(valid);
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  const user = users.mock.calls[0].this;
+  const session = sessions.mock.calls[0].this;
+  for (const save of [users, sessions]) assert.equal(save.mock.calls[0].arguments[0].session, transaction);
+  assert.equal(user.emailNormalized, "example@test.invalid");
+  assert.ok(user.passwordHash.startsWith("scrypt$") && !user.passwordHash.includes(valid.password));
+  assert.equal(user._id.toString(), session.userId.toString());
+  assert.deepEqual(await response.json(), { data: {
+    user: { id: user._id.toString(), name: "Test User", email: "Example@TEST.invalid" },
+    hasWedding: false,
+  } });
+
+  const cookie = response.headers.get("set-cookie");
+  for (const flag of ["HttpOnly", "Secure", "Path=/", "SameSite=lax", "Expires="]) {
+    assert.ok(cookie.toLowerCase().includes(flag.toLowerCase()));
+  }
+  const token = /^mmm_session=([\w-]{43});/.exec(cookie)?.[1];
+  assert.ok(token && token !== session.tokenHash && session.tokenHash.length === 64);
+  mockSessionQueries(t, [session], [user]);
+  assert.ok((await resolveSession(token)).userId.equals(user._id));
+  assert.equal(await resolveSession(undefined), null);
+  assert.equal(await resolveSession("x".repeat(43)), null);
+  session.expiresAt = new Date(0);
+  assert.equal(await resolveSession(token), null);
+
+  lookup.mock.mockImplementationOnce(async () => true);
+  const duplicate = await post({ ...valid, email: "example@test.invalid" });
+  assert.equal(duplicate.status, 409);
+  assert.equal((await duplicate.json()).error.code, "EMAIL_ALREADY_EXISTS");
+  assert.equal(users.mock.callCount(), 1);
+
+  users.mock.mockImplementationOnce(async () => {
+    throw Object.assign(new Error("duplicate"), { code: 11000, keyPattern: { emailNormalized: 1 } });
+  });
+  assert.equal((await post(valid)).status, 409);
+  assert.equal(sessions.mock.callCount(), 1);
+
+  sessions.mock.mockImplementationOnce(async () => { throw new Error("private database detail"); });
+  const failed = await post(valid);
+  assert.equal(failed.status, 503);
+  assert.equal(failed.headers.has("set-cookie"), false);
+  assert.ok(!(await failed.text()).includes("private database detail"));
+});
+
+test("throttles repeated signups for the same normalized email", async (t) => {
+  t.mock.method(mongoose, "connect", async () => mongoose);
+  t.mock.method(User, "exists", async () => true);
+  const input = { ...valid, email: "repeat@test.invalid" };
+  for (let i = 0; i < 5; i++) assert.equal((await post(input)).status, 409);
+  assert.equal((await post({ ...input, email: input.email.toUpperCase() })).status, 429);
+});
+
+function signIn(input, headers) {
+  return post(input, headers, login);
+}
+
+const credentials = { email: " Login@Example.invalid ", password: "  a test password with spaces  " };
+
+test("login rejects foreign origins and malformed or extra fields before persistence", async (t) => {
+  const connect = t.mock.method(mongoose, "connect", async () => mongoose);
+  assert.equal((await signIn(credentials, { origin: "https://foreign.invalid" })).status, 403);
+  for (const input of ["{", { ...credentials, password: "" }, { ...credentials, email: "bad" },
+    { ...credentials, name: "Unexpected" }, { ...credentials, password: "a".repeat(129) }]) {
+    const response = await signIn(input);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error.code, "VALIDATION_ERROR");
+    assert.equal(response.headers.has("set-cookie"), false);
+  }
+  assert.equal(connect.mock.callCount(), 0);
+});
+
+async function mockLogin(t) {
+  const account = new User({
+    name: "Test Account", email: credentials.email.trim(), emailNormalized: "login@example.invalid",
+    passwordHash: await hashPassword(credentials.password),
+  });
+  t.mock.method(mongoose, "connect", async () => mongoose);
+  t.mock.method(Session, "init", async () => {});
+  const save = t.mock.method(Session.prototype, "save", async function () { return this; });
+  t.mock.method(User, "findOne", (filter) => {
+    const query = User.find();
+    query.exec = async () => {
+      assert.equal(query.projection()["+passwordHash"], 1);
+      return filter.emailNormalized === account.emailNormalized ? account.toObject() : null;
+    };
+    return query;
+  });
+  return { account, save };
+}
+
+test("login rejects unknown accounts and incorrect passwords identically without a session", async (t) => {
+  const { save } = await mockLogin(t);
+  for (const input of [
+    { ...credentials, password: credentials.password.trim() },
+    { ...credentials, email: "absent@example.invalid" },
+  ]) {
+    const response = await signIn(input);
+    assert.equal(response.status, 401);
+    assert.deepEqual(await response.json(), {
+      error: { code: "UNAUTHENTICATED", message: "Invalid email or password." },
+    });
+    assert.equal(response.headers.has("set-cookie"), false);
+  }
+  assert.equal(save.mock.callCount(), 0);
+});
+
+test("login verifies a Signup hash and issues fresh sessions with a safe user projection", async (t) => {
+  const { account, save } = await mockLogin(t);
+  let hasWedding = false;
+  const { members, weddings } = mockWeddingReads(t);
+  const wedding = { _id: new mongoose.Types.ObjectId() };
+  weddings.push(wedding);
+  const tokens = new Set();
+  for (hasWedding of [false, true]) {
+    if (hasWedding) members.push({ userId: account._id, weddingId: wedding._id, role: "ADMIN" });
+    const response = await signIn(credentials);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    assert.deepEqual(await response.json(), { data: {
+      user: { id: account._id.toString(), name: account.name, email: account.email }, hasWedding,
+    } });
+    const cookie = response.headers.get("set-cookie");
+    assert.ok(["HttpOnly", "Secure", "Path=/", "SameSite=lax"].every((flag) => cookie.includes(flag)));
+    const token = /^mmm_session=([\w-]{43});/.exec(cookie)?.[1];
+    const session = save.mock.calls.at(-1).this;
+    assert.ok(token && session.tokenHash !== token && session.userId.equals(account._id));
+    tokens.add(token);
+  }
+  assert.equal(tokens.size, 2);
+  save.mock.mockImplementationOnce(async () => { throw new Error("private persistence detail"); });
+  const failed = await signIn(credentials);
+  assert.equal(failed.status, 503);
+  assert.equal(failed.headers.has("set-cookie"), false);
+  assert.ok(!(await failed.text()).includes("private persistence detail"));
+});
+
+test("login throttles per normalized address independently of Signup", async (t) => {
+  const lookup = t.mock.method(mongoose, "connect", async () => { throw new Error("offline"); });
+  const input = { ...credentials, email: "repeat@test.invalid" };
+  for (let i = 0; i < 5; i++) assert.equal((await signIn(input)).status, 503);
+  assert.equal((await signIn({ ...input, email: input.email.toUpperCase() })).status, 429);
+  assert.equal(lookup.mock.callCount(), 5);
+});
+
+function sessionRequest(token, { method = "GET", headers, body, search = "" } = {}) {
+  const path = method === "GET" ? "/api/auth/me" : "/api/auth/logout";
+  return new NextRequest(origin + path + search, {
+    method,
+    headers: {
+      origin, host: "test.invalid",
+      ...(token ? { cookie: "mmm_session=" + token } : {}),
+      ...headers,
+    },
+    body,
+  });
+}
+
+function mockSessionQueries(t, sessions, users) {
+  const query = (result) => ({ lean: () => ({ exec: async () => result }) });
+  t.mock.method(Session, "findOne", ({ tokenHash, expiresAt }) =>
+    query(sessions.find((s) => s.tokenHash === tokenHash && s.expiresAt > expiresAt.$gt)));
+  t.mock.method(User, "findById", (id) => query(users.find((u) => u._id.equals(id))));
+  return t.mock.method(Session, "deleteOne", async ({ _id, userId, expiresAt }) => {
+    const index = sessions.findIndex((s) =>
+      s._id.equals(_id) && s.userId.equals(userId) && s.expiresAt > expiresAt.$gt);
+    if (index < 0) return { deletedCount: 0 };
+    sessions.splice(index, 1);
+    return { deletedCount: 1 };
+  });
+}
+
+function mockWeddingReads(t) {
+  const members = [];
+  const weddings = [];
+  t.mock.method(mongoose.connection, "collection", (name) => {
+    if (name === "wedding_memberships") {
+      return { findOne: async ({ userId }) => members.find((m) => m.userId.equals(userId)) ?? null };
+    }
+    assert.equal(name, "weddings");
+    return { findOne: async (filter) => {
+      assert.equal(filter.deletedAt, null);
+      return weddings.find((w) => w._id.equals(filter._id) && !w.deletedAt) ?? null;
+    } };
+  });
+  return { members, weddings };
+}
+
+function sessionFixtures(t) {
+  t.mock.method(mongoose, "connect", async () => mongoose);
+  const user = { _id: new mongoose.Types.ObjectId(), name: "Test", email: "me@example.invalid", passwordHash: "private" };
+  const users = [user];
+  const sessions = [];
+  function issue() {
+    const { token, tokenHash, expiresAt } = createSession(Buffer.from(process.env.SESSION_HMAC_KEY, "hex"));
+    sessions.push({ _id: new mongoose.Types.ObjectId(), userId: user._id, tokenHash, expiresAt });
+    return token;
+  }
+  const token = issue();
+  const remove = mockSessionQueries(t, sessions, users);
+  return { user, users, sessions, issue, token, remove, ...mockWeddingReads(t) };
+}
+
+test("me returns the signed-in user and only their current, active wedding", async (t) => {
+  const { user, members, weddings, token } = sessionFixtures(t);
+  const expectedUser = { id: user._id.toString(), name: user.name, email: user.email };
+  const read = async () => {
+    const response = await me(sessionRequest(token));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    return (await response.json()).data;
+  };
+  const foreignId = new mongoose.Types.ObjectId();
+  members.push({ userId: new mongoose.Types.ObjectId(), role: "ADMIN", weddingId: foreignId });
+  weddings.push({ _id: foreignId, brideName: "Other" });
+  const empty = { user: expectedUser, membership: null, wedding: null };
+  assert.deepEqual(await read(), empty);
+  const wedding = {
+    _id: new mongoose.Types.ObjectId(), brideName: "A", groomName: "B", weddingDate: "2030-02-12",
+    gallery: { privateField: true },
+  };
+  weddings.push(wedding);
+  const member = { userId: user._id, weddingId: wedding._id, role: "MANAGER" };
+  members.push(member);
+  for (const role of ["MANAGER", "ADMIN"]) {
+    member.role = role;
+    assert.deepEqual(await read(), {
+      user: expectedUser, membership: { role },
+      wedding: { id: wedding._id.toString(), brideName: "A", groomName: "B", weddingDate: "2030-02-12" },
+    });
+  }
+  wedding.deletedAt = new Date();
+  assert.deepEqual(await read(), empty);
+  wedding.deletedAt = null;
+  members.pop();
+  assert.deepEqual(await read(), empty);
+});
+
+test("missing, malformed, unknown, expired and orphaned sessions fail closed", async (t) => {
+  const { token, sessions, users, remove } = sessionFixtures(t);
+  sessions[0].expiresAt = new Date(Date.now() - 1);
+  for (const value of [undefined, "invalid", "x".repeat(43), token]) {
+    const response = await me(sessionRequest(value));
+    assert.equal(response.status, 401);
+    assert.equal((await response.json()).error.code, "UNAUTHENTICATED");
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    const result = await logout(sessionRequest(value, { method: "POST" }));
+    assert.equal(result.status, 401);
+    if (value) assert.ok(result.headers.get("set-cookie").includes("Max-Age=0"));
+  }
+  assert.equal(sessions.length, 1);
+  sessions[0].expiresAt = new Date(Date.now() + 30000);
+  users.pop();
+  assert.equal((await me(sessionRequest(token))).status, 401);
+  assert.equal(remove.mock.callCount(), 0);
+});
+
+test("logout validates origin, rejects caller IDs and invalidates only the requesting session", async (t) => {
+  const { token, issue, sessions } = sessionFixtures(t);
+  const second = issue();
+  const request = (options) => sessionRequest(token, { method: "POST", ...options });
+  for (const headers of [{ origin: "https://other.invalid" }, { host: "other.invalid" }]) {
+    const response = await logout(request({ headers }));
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.has("set-cookie"), false);
+  }
+  assert.equal((await me(sessionRequest(token, { search: "?userId=other" }))).status, 400);
+  assert.equal((await logout(request({
+    headers: { "content-type": "application/json" }, body: '{"sessionId":"other"}',
+  }))).status, 400);
+  assert.equal(sessions.length, 2);
+  const result = await logout(request());
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), { success: true });
+  const cookie = result.headers.get("set-cookie");
+  assert.ok(["mmm_session=;", "Path=/", "HttpOnly", "Secure", "SameSite=lax", "Max-Age=0"].every((key) => cookie.includes(key)));
+  assert.equal((await me(sessionRequest(token))).status, 401);
+  assert.equal((await logout(request())).status, 401);
+  assert.equal((await me(sessionRequest(second))).status, 200);
+  assert.equal(sessions.length, 1);
+});
+
+test("logout keeps the cookie on database failure and rejects a concurrent revocation", async (t) => {
+  const { token, remove } = sessionFixtures(t);
+  const request = () => sessionRequest(token, { method: "POST" });
+  remove.mock.mockImplementationOnce(async () => { throw new Error("private detail"); });
+  const failed = await logout(request());
+  assert.equal(failed.status, 503);
+  assert.equal(failed.headers.has("set-cookie"), false);
+  assert.ok(!(await failed.text()).includes("private detail"));
+  remove.mock.mockImplementationOnce(async () => ({ deletedCount: 0 }));
+  assert.equal((await logout(request())).status, 401);
+});

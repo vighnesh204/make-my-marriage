@@ -2,7 +2,7 @@
 
 A shared workspace for couples and families planning an Indian wedding. The product will bring events, tasks, invitations, guest responses, expenses, vendors and private photos together around one wedding.
 
-**Current status — foundation only.** The home page at `/` verifies the application shell and brand styling. Authentication, business screens, API handlers, database access, tests and external integrations are planned. This scaffold needs no accounts, environment variables, database or provider credentials.
+**Current status** • The homepage links to [Signup](http://localhost:3000/signup) and [Sign In](http://localhost:3000/login). Signed-in visitors see their name and a **Log out** button. See [project status](docs/PROJECT_STATUS.md) for verified milestones and remaining work.
 
 ## Stack and prerequisites
 
@@ -19,7 +19,23 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) or the local URL printed by Next.js. Expect the Make My Marriage heading, Wedding Workspace label and initialization message. Stop the server with Ctrl+C.
+Open [http://localhost:3000](http://localhost:3000). The homepage and signed-out forms render without credentials. Stop the server with Ctrl+C before running the type check or build so Next can clean up stale development route types.
+
+### Authentication configuration
+
+Copy `.env.example` to the Git-ignored `.env.local` and replace the placeholders privately. Restart Next after changes. Do not share credentials in chat or commit them.
+
+- Set `NEXT_PUBLIC_APP_URL` to the browser origin including any nonstandard port. Use HTTPS outside local development.
+- Set `MONGODB_DB_NAME` to your isolated development database. Keep `/$MONGODB_DB_NAME` in `MONGODB_URI` as shown in the example so Next expands the name. Signup uses a transaction and requires a replica set or sharded cluster. The database user needs access to create collections and indexes. Compass is optional.
+- Set `SESSION_HMAC_KEY` to 32 cryptographically random bytes encoded as 64 hex characters. Keep the key stable across instances. Rotating it invalidates existing sessions.
+
+The dummy values cannot create accounts. The API returns a generic failure until configured. Use a separate test deployment for any live verification.
+
+Signup accepts a name, email and a 15–128 character password. Login normalizes the email, verifies the salted scrypt hash and checks for an existing wedding membership. Both endpoints issue a fresh seven-day HttpOnly cookie and store the token HMAC.
+
+Signup and Login each limit requests to 60 per process per minute and five valid submissions per normalized email in the same window. These limits reset on restart. Agree on shared counters before running multiple instances.
+
+`GET /api/auth/me` returns the signed-in user and their current membership and wedding. Both wedding-related fields are `null` when there is no active wedding. The server checks expiry on each lookup, independently of MongoDB TTL cleanup. Use **Log out** on the homepage to test Login after Signup. It sends a same-origin `POST /api/auth/logout` that deletes only the current session and clears its cookie. Both endpoints return 401 for missing, invalid or expired sessions.
 
 On Windows, `npm.cmd` can be used in place of `npm` in PowerShell. No global project packages are required.
 
@@ -28,6 +44,7 @@ On Windows, `npm.cmd` can be used in place of `npm` in PowerShell. No global pro
 | `npm run dev` | Start the local development server |
 | `npm run typecheck` | Generate route types, then check TypeScript without emitting JS |
 | `npm run lint` | Run ESLint with Next.js Core Web Vitals and TypeScript rules |
+| `npm test` | Exercise Signup, Login, current user and Logout with Node's test runner and isolated database substitutes |
 | `npm run build` | Create the production build in `.next/` |
 | `npm run start` | Serve an existing production build locally |
 
@@ -35,11 +52,18 @@ On Windows, `npm.cmd` can be used in place of `npm` in PowerShell. No global pro
 
 ```text
 docs/                         Product and engineering references
-public/                       Empty static asset directory, optional on a fresh checkout
+public/homepage/              Homepage imagery and shared monogram
 src/app/
-  (marketing)/page.tsx        Temporary homepage
+  (marketing)/page.tsx        Public homepage
+  (auth)/                     Shared layout, Signup, Login and signed-in confirmation
+  api/auth/                   Signup, Login, current user and Logout handlers
   layout.tsx                  Document shell and metadata
   globals.css                 Light-only Tailwind theme, typography and focus styles
+src/modules/auth/             Auth forms, validation, account and session persistence
+src/modules/members/          Read-only membership lookup by authenticated user
+src/modules/wedding/          Read-only wedding summary for the current membership
+src/server/                   Configuration, database connection and security helpers
+tests/integration/            Isolated API tests
 .gitignore                    Local files, credentials and generated output
 AGENTS.md                     Instructions for coding assistants
 eslint.config.mjs             ESLint flat configuration
@@ -51,7 +75,7 @@ README.md                     Local project guide
 tsconfig.json                 Strict type checking and import alias
 ```
 
-Instrument Serif and Manrope are font-family preferences. The page falls back to local system fonts, without requesting external font files. Next.js generates `next-env.d.ts` and route declarations locally.
+Instrument Serif and Manrope are self-hosted with system fallbacks. Next.js generates `next-env.d.ts` and route declarations locally.
 
 ## Engineering references
 
@@ -68,5 +92,5 @@ Instrument Serif and Manrope are font-family preferences. The page falls back to
 
 1. Inspect Git status and read the relevant designs, including dated clarifications. Check the current code before relying on an implementation note.
 2. Make one focused change. Create feature modules when their behaviour is needed. Keep the four approved design documents intact.
-3. Run `npm run typecheck`, `npm run lint` and `npm run build`. Verify affected pages locally. There is no automated test runner yet.
+3. Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Verify affected pages locally.
 4. Review the diff, new files and dependency changes. Keep secrets and generated output out of Git. Keep the lockfile alongside dependency changes.

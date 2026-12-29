@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { RsvpStatus, TaskStatus } from "./sample-wedding";
 import { Icon } from "./preview-icon";
@@ -13,10 +14,10 @@ export function ActionLink({ href, children, secondary = false }: {
     : "border-transparent bg-primary text-white hover:bg-primary-hover";
 
   return (
-    <a href={href} className={`homepage-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-7 py-3 text-sm font-semibold ${color}`}>
+    <Link href={href} className={`homepage-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border px-7 py-3 text-sm font-semibold ${color}`}>
       {children}
       {!secondary && <Icon name="arrow" />}
-    </a>
+    </Link>
   );
 }
 

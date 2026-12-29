@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import type { PageSession } from "@/modules/auth/auth.types";
+import { LogoutButton } from "@/modules/auth/components/logout-button";
 
 const LINKS = [
   ["Features", "#features"],
@@ -9,8 +13,23 @@ const LINKS = [
   ["Themes", "#themes"],
 ];
 
-export function Header() {
+export function Header({ session }: { session: PageSession }) {
   const menu = useRef<HTMLDetailsElement>(null);
+  const router = useRouter();
+  const expiresAt = session.status === "authenticated" ? session.expiresAt : null;
+
+  useEffect(() => {
+    const refresh = () => router.refresh();
+    const timer = expiresAt ? window.setTimeout(refresh, Math.max(0, expiresAt - Date.now())) : undefined;
+    function onRestore(event: PageTransitionEvent) {
+      if (event.persisted) refresh();
+    }
+    window.addEventListener("pageshow", onRestore);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", onRestore);
+    };
+  }, [expiresAt, router]);
 
   function closeMenu() {
     if (menu.current) menu.current.open = false;
@@ -52,15 +71,33 @@ export function Header() {
         <nav
           id="site-nav"
           aria-label="Main"
-          className="absolute inset-x-0 top-full flex max-h-[75dvh] flex-col overflow-y-auto bg-surface px-5 pb-5 text-sm font-semibold text-copy shadow-card lg:static lg:flex-row lg:items-center lg:gap-8 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none"
+          className="absolute inset-x-0 top-full flex max-h-[75dvh] flex-col overflow-y-auto bg-surface px-5 pb-5 text-sm font-semibold text-copy shadow-card lg:static lg:flex-row lg:items-center lg:gap-6 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-8"
         >
           {LINKS.map(([label, href]) => (
             <a key={href} href={href} className="py-3 hover:text-primary" onClick={closeMenu}>{label}</a>
           ))}
-          <a href="#guests" className="py-3 hover:text-primary lg:ml-[clamp(2rem,11vw,11rem)]" onClick={closeMenu}>Guest view</a>
-          <a href="#workspace" className="homepage-action mt-2 rounded-xl bg-primary px-5 py-3 text-center text-white hover:bg-primary-hover lg:mt-0 lg:py-2.5" onClick={closeMenu}>
-            View workspace
-          </a>
+          <a href="#guests" className="py-3 hover:text-primary" onClick={closeMenu}>Guest view</a>
+          {session.status === "authenticated" ? (
+            <>
+              <span className="truncate py-3 text-primary lg:max-w-36 xl:max-w-52">
+                Hi, <bdi>{session.name}</bdi>
+              </span>
+              <LogoutButton onLoggedOut={closeMenu} />
+            </>
+          ) : session.status === "unavailable" ? (
+            <button type="button" onClick={() => router.refresh()} className="cursor-pointer py-3 text-primary underline">
+              Session unavailable. Retry
+            </button>
+          ) : (
+            <>
+              <Link href="/login" className="py-3 text-primary hover:underline lg:ml-[clamp(0rem,6vw,6rem)]" onClick={closeMenu}>
+                Sign In
+              </Link>
+              <Link href="/signup" className="homepage-action mt-2 rounded-xl bg-primary px-5 py-3 text-center text-white hover:bg-primary-hover lg:mt-0 lg:py-2.5" onClick={closeMenu}>
+                Start Planning
+              </Link>
+            </>
+          )}
         </nav>
       </div>
     </header>

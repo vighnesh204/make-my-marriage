@@ -1,0 +1,433 @@
+{
+  "projectId": "11104371800523081508",
+  "title": "Make My Marriage Landing Page",
+  "updated": "2026-12-29T17:54:05.509979Z",
+  "retrieved": "2026-12-29T18:09:29.250Z",
+  "designSystems": [
+    {
+      "resource": "assets/608090cdb1ce4d11aa36096dbb301335",
+      "version": "1",
+      "name": "Editorial Wine & Ivory"
+    }
+  ],
+  "screens": [
+    {
+      "id": "9645496451164db59eb1d13a273d4a08",
+      "name": "Make My Marriage Monogram",
+      "type": "IMAGE",
+      "canvas": [
+        48,
+        48
+      ],
+      "listed": true
+    },
+    {
+      "id": "583b25c115984cd28494798c35c0a145",
+      "name": "Candid, natural editorial photograph of a young contemporary Indian couple, Aarav and Meera, laughing together during their outdoor daytime wedding celebration, wearing refined pastel and ivory modern Indian wedding attire, warm neutral color grading, soft natural sunlight, authentic emotional expression, shallow depth of field, high-end photography.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        343
+      ],
+      "listed": true
+    },
+    {
+      "id": "1a684fef239b43c6817ef2d8172b575f",
+      "name": "Candid, warm editorial photograph of an intimate Indian Mehendi and Sangeet celebration with family and friends smiling, string lights, contemporary minimal decor in ivory and soft mauve tones, natural warm lighting, authentic joyful moments, high-end documentary wedding photography.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        382
+      ],
+      "listed": true
+    },
+    {
+      "id": "fd2aec38fffc4dce937e9ef99e701b69",
+      "name": "Make My Marriage — Landing Page",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        6630
+      ],
+      "listed": true
+    },
+    {
+      "id": "1675c3ff7e3a4e49b644a4b8bebc9a65",
+      "name": "Make My Marriage Interlocking Monogram",
+      "type": "IMAGE",
+      "canvas": [
+        96,
+        96
+      ],
+      "listed": true
+    },
+    {
+      "id": "6ab14a4d4769428292fa8879562e49fd",
+      "name": "Make My Marriage — Login (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "4d4abed053bc4fc58f7f953f43a2cecc",
+      "name": "Make My Marriage — Login (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "267affefb8f0411794bd4033b7f20c37",
+      "name": "01. Wedding Dashboard",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        2169
+      ],
+      "listed": true
+    },
+    {
+      "id": "c7231333e59140b88690a09a922b908a",
+      "name": "18. Mobile Dashboard",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        2112
+      ],
+      "listed": true
+    },
+    {
+      "id": "3a5dd55b6bb342559ceb7db3e700868a",
+      "name": "02. Events Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1459
+      ],
+      "listed": true
+    },
+    {
+      "id": "a1833fd5d69044c1973c201c01bdc7a2",
+      "name": "03. Task Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "ed8721d2bdb246de8dfbc8a1f05f66b2",
+      "name": "04. Guest List",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1235
+      ],
+      "listed": true
+    },
+    {
+      "id": "88479f007bde4448b4e1e69b9bebd994",
+      "name": "05. Invitations",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1058
+      ],
+      "listed": true
+    },
+    {
+      "id": "21b97263c95d445983cef16408ce1918",
+      "name": "06. RSVP Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1201
+      ],
+      "listed": true
+    },
+    {
+      "id": "b7dd94e0a2f944c3a1372e0ea6ab662d",
+      "name": "07. Expense Tracker",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1817
+      ],
+      "listed": true
+    },
+    {
+      "id": "e1d789fa7a604a90a4a588a2014482b1",
+      "name": "09. Discover Vendors",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1212
+      ],
+      "listed": true
+    },
+    {
+      "id": "609fd6ee6545410b94da9635d18e5cf6",
+      "name": "08. My Vendors",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        2020
+      ],
+      "listed": true
+    },
+    {
+      "id": "2dc2f95dee5948e585960b56e847f45a",
+      "name": "10. Wedding Website and Themes",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1887
+      ],
+      "listed": true
+    },
+    {
+      "id": "80dc2dfd51044487883a9f77393e15c3",
+      "name": "12. Guest Upload Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "f2e2390eac0f48f7b88386bf4b6f05df",
+      "name": "11. Photo Gallery",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "9efc1539e93c4592b91f04be08fd7d4a",
+      "name": "13. Wedding QR Code",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "06a08b84766c4483ba579fbcc6e18eb8",
+      "name": "14. Livestream Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "eff15d1df5cc4cfdaa1a9278f23fb4be",
+      "name": "15. Wedding Settings",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1239
+      ],
+      "listed": true
+    },
+    {
+      "id": "46c928f5ee784bff9cb6c3d96a9db45c",
+      "name": "16. Wedding Members Management",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1198
+      ],
+      "listed": true
+    },
+    {
+      "id": "9d8f66c6ad7e4905a818c6201944f5e2",
+      "name": "17. Empty Dashboard",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1195
+      ],
+      "listed": true
+    },
+    {
+      "id": "16985323200082487725",
+      "name": "image.png",
+      "type": "IMAGE",
+      "canvas": [
+        250,
+        176
+      ],
+      "listed": true
+    },
+    {
+      "id": "2a337284bf694fe7bbbb4f092337c588",
+      "name": "Candid, warm editorial photograph of an intimate Indian Mehendi and Sangeet celebration at dusk, family and friends smiling and clapping together, warm string lights and soft ivory and mauve floral decor, contemporary minimal aesthetic, natural expressions, realistic hands and faces, no text, no watermarks, shallow depth of field, high-end wedding photography.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        382
+      ],
+      "listed": true
+    },
+    {
+      "id": "7319899230877976710",
+      "name": "image.png",
+      "type": "IMAGE",
+      "canvas": [
+        324,
+        407
+      ],
+      "listed": true
+    },
+    {
+      "id": "cf3554feae2b4427ac82cd1ac0963928",
+      "name": "Make My Marriage — Sign Up (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "38e197b290564a53a136279d4d91697f",
+      "name": "Make My Marriage — Sign Up (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "3489958a4e6b454e9ce4b641474b31bb",
+      "name": "Editorial luxury wedding portrait of a stylish young Indian bride and groom, regal yet contemporary ivory and soft wine-toned couture, warm golden hour lighting, candid joyful expression, architectural heritage palace backdrop, shallow depth of field, high-fashion wedding photography, no text, no watermarks",
+      "type": "IMAGE",
+      "canvas": [
+        896,
+        1200
+      ],
+      "listed": true
+    },
+    {
+      "id": "5c8c9dd417084b7fb61d487e3362f17d",
+      "name": "Make My Marriage — Login (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": false
+    },
+    {
+      "id": "905fef4fcfef485ea0337db78580c958",
+      "name": "Make My Marriage — Login (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": false
+    }
+  ],
+  "files": [
+    {
+      "id": "cf3554feae2b4427ac82cd1ac0963928",
+      "path": "authentication/signup/desktop.png",
+      "bytes": 157257,
+      "sha256": "479a56b4ae1df1c86a9e75cfb2a9881ef538181708f3fa27561126271eeeb90c",
+      "width": 1280,
+      "height": 1024,
+      "format": "png",
+      "sourceFormat": "jpeg",
+      "sourceBytes": 49714,
+      "sourceSha256": "55197b905e0b6a0affab18deab1b29c43c7bc6909f5fde9a7bca616cae62deaf"
+    },
+    {
+      "id": "cf3554feae2b4427ac82cd1ac0963928",
+      "path": "authentication/signup/desktop-reference.html",
+      "bytes": 9289,
+      "sha256": "e3ef069bee784e852bc0e6e1db741037e650ff040452347c918c43964e97100c",
+      "sourceBytes": 21007,
+      "removedAttributes": 5
+    },
+    {
+      "id": "38e197b290564a53a136279d4d91697f",
+      "path": "authentication/signup/mobile.png",
+      "bytes": 117677,
+      "sha256": "666e9f0ffe2915305b5d916abe5fdbae11d565e9ae10a8f05b39ca7079ef4296",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "38e197b290564a53a136279d4d91697f",
+      "path": "authentication/signup/mobile-reference.html",
+      "bytes": 6649,
+      "sha256": "c7c7800438decadcf4f649c5a52294852ca06ae54c78c069c78c0a5cbc460243",
+      "sourceBytes": 15792,
+      "removedAttributes": 4
+    },
+    {
+      "id": "3489958a4e6b454e9ce4b641474b31bb",
+      "path": "authentication/signup/portrait.jpg",
+      "bytes": 833460,
+      "sha256": "ba3954ccd29b692326475f228c5e0e7f5b9169e070884cf64b2e3218eb7f87ef",
+      "width": 896,
+      "height": 1200,
+      "format": "jpeg"
+    },
+    {
+      "id": "1675c3ff7e3a4e49b644a4b8bebc9a65",
+      "path": "authentication/signup/monogram.svg",
+      "bytes": 381,
+      "sha256": "158b5d7dc44887087854e626cfd6c800b821da32f1516d8e069cc5b18b504955"
+    },
+    {
+      "id": "6ab14a4d4769428292fa8879562e49fd",
+      "path": "authentication/login/desktop-reference.html",
+      "bytes": 11654,
+      "sha256": "1b53527c42e08970a02c50067b9ff1e5ba85d7f12d32f8e20b6b199e4445e255",
+      "sourceBytes": 23093,
+      "removedAttributes": 5
+    },
+    {
+      "id": "6ab14a4d4769428292fa8879562e49fd",
+      "path": "authentication/login/desktop.jpg",
+      "bytes": 99605,
+      "sha256": "846df16cfe8c471e81b0aa2ed20b743c8cb4546469f3269d0707ecd2aa5a199f",
+      "width": 1920,
+      "height": 1536,
+      "format": "jpeg"
+    },
+    {
+      "id": "4d4abed053bc4fc58f7f953f43a2cecc",
+      "path": "authentication/login/mobile-reference.html",
+      "bytes": 7691,
+      "sha256": "d5a99c64b38044b87103dbcef5e9440bfbdfdbe8b2aaa977234f983bfabe681f",
+      "sourceBytes": 16830,
+      "removedAttributes": 5
+    },
+    {
+      "id": "4d4abed053bc4fc58f7f953f43a2cecc",
+      "path": "authentication/login/mobile.jpg",
+      "bytes": 45359,
+      "sha256": "2f277edc34b1c6ad9e77e0c6529490bce9466396bf1e3b3c6acd9d87398e6ffa",
+      "width": 585,
+      "height": 1326,
+      "format": "jpeg"
+    }
+  ]
+}
