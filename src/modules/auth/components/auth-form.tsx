@@ -1,35 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 import {
   fieldErrors, INVALID_CREDENTIALS, parseAuthInput, PASSWORD_HINT, type AuthErrors, type AuthMode,
 } from "../auth.schema";
+import { authPath, type AuthDestination } from "../navigation";
 import { AuthField } from "./auth-field";
 
-function AuthSuccess({ created }: { created: boolean }) {
-  return (
-    <section role="status" tabIndex={-1} ref={(node) => node?.focus()}>
-      <h1 className="text-3xl text-primary lg:text-[2.5rem]">You’re signed in.</h1>
-      <p className="mt-3 text-sm text-copy">
-        {created ? "Your account is ready. Creating your wedding is the next step." : "Welcome back to Make My Marriage."}
-      </p>
-      <Link className="mt-6 inline-block font-semibold text-primary underline underline-offset-4" href="/">
-        Return to homepage
-      </Link>
-    </section>
-  );
-}
-
-export function AuthForm({ mode, signedIn }: { mode: AuthMode; signedIn: boolean }) {
-  const router = useRouter();
+export function AuthForm({ mode, destination }: { mode: AuthMode; destination: AuthDestination }) {
   const isLogin = mode === "login";
   const endpoint = "/api/auth/" + mode;
   const [errors, setErrors] = useState<AuthErrors>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const [complete, setComplete] = useState(false);
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,8 +37,9 @@ export function AuthForm({ mode, signedIn }: { mode: AuthMode; signedIn: boolean
       });
       if (response.status === (isLogin ? 200 : 201)) {
         form.reset();
-        setComplete(true);
-        router.refresh();
+        // Load the destination with the new cookie and replace the form in history.
+        window.location.replace(destination);
+        return;
       } else if (isLogin && response.status === 401) {
         setMessage(INVALID_CREDENTIALS);
       } else if (!isLogin && response.status === 409) {
@@ -71,12 +56,9 @@ export function AuthForm({ mode, signedIn }: { mode: AuthMode; signedIn: boolean
       }
     } catch {
       setMessage("Check your connection and try again.");
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   }
-
-  if (complete || signedIn) return <AuthSuccess created={complete && !isLogin} />;
 
   return (
     <>
@@ -111,7 +93,7 @@ export function AuthForm({ mode, signedIn }: { mode: AuthMode; signedIn: boolean
             label="Password"
             autoComplete={isLogin ? "current-password" : "new-password"}
             placeholder="Enter your password"
-            hint={isLogin ? undefined : PASSWORD_HINT}
+            hint={isLogin ? <Link href="/forgot-password" className="font-semibold text-primary hover:underline">Forgot password?</Link> : PASSWORD_HINT}
             error={errors.password}
           />
           {message && <p role="alert" className="text-sm font-semibold text-primary">{message}</p>}
@@ -128,7 +110,7 @@ export function AuthForm({ mode, signedIn }: { mode: AuthMode; signedIn: boolean
       </form>
       <p className="mt-8 text-center text-sm text-copy lg:absolute lg:bottom-7 lg:mt-0 lg:text-left">
         {isLogin ? "New to Make My Marriage?" : "Already have an account?"}{" "}
-        <Link className="inline-block font-semibold text-primary underline-offset-4 hover:underline" href={isLogin ? "/signup" : "/login"}>
+        <Link className="inline-block font-semibold text-primary underline-offset-4 hover:underline" href={authPath(isLogin ? "signup" : "login", destination)}>
           {isLogin ? "Start planning" : "Sign in"}
         </Link>
       </p>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8">
+
+<title>Forgot Password — Make My Marriage</title>
+
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
+
+<section class="flex flex-col justify-between bg-surface px-8 py-8 lg:px-14 lg:py-10">
+
+<header class="flex items-center justify-between gap-4">
+<a class="flex items-center gap-3 group">
+<img alt="Make My Marriage Logo" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shadow-sm"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary tracking-tight leading-none">Make My Marriage</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Wedding Workspace</span>
+</div>
+</a>
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span>← Back to Sign in</span>
+</a>
+</header>
+
+<div class="w-full max-w-[420px] mx-auto my-auto py-12">
+<div id="forgot-form-state">
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-3">
+              Forgot your password?
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Enter your email and we'll help you get back to planning.
+            </p>
+</div>
+<form class="space-y-6" id="reset-form" novalidate="">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2" for="email">
+                Email address
+              </label>
+<input autocomplete="email" class="w-full h-11 px-4 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-all duration-200" id="email" name="email" placeholder="aarav@example.com" required="" type="email"/>
+<p class="hidden mt-2 font-body-sm text-body-sm text-error" id="email-error">
+                Please enter a valid email address.
+              </p>
+</div>
+<button class="w-full h-11 px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 shadow-sm" type="submit">
+<span>Send reset link →</span>
+</button>
+</form>
+<p class="mt-8 text-center font-body-md text-body-md text-on-surface-variant">
+            Remember your password?
+            <a class="font-label-lg text-label-lg text-primary-container hover:text-primary underline underline-offset-4 decoration-outline-variant hover:decoration-primary transition-colors ml-1">
+              Sign in
+            </a>
+</p>
+</div>
+
+<div class="hidden" id="forgot-success-state">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/50 border border-outline-variant flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined text-2xl">mark_email_read</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-3">
+            Check your inbox
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+            We've sent a password reset link to <span class="font-label-lg text-label-lg text-on-surface" id="submitted-email"></span>. It will expire in 30 minutes.
+          </p>
+<div class="space-y-3">
+<a class="w-full h-11 px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-200 flex items-center justify-center">
+              Back to Sign in
+            </a>
+<button class="w-full h-11 px-5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200" id="resend-btn" type="button">
+              Try another email
+            </button>
+</div>
+</div>
+</div>
+
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Encrypted &amp; private workspace</span>
+<span>Need help? <a class="text-primary-container hover:underline">Contact support</a></span>
+</div>
+</section>
+
+<aside class="relative hidden lg:block min-h-screen overflow-hidden bg-primary">
+<img alt="Editorial luxury Indian wedding portrait" class="absolute inset-0 w-full h-full object-cover object-center"/>
+
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/35 to-transparent"></div>
+
+<div class="relative z-10 h-full flex flex-col justify-end p-14 max-w-xl">
+<span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface/15 backdrop-blur-md border border-surface/25 text-surface font-label-md text-label-md mb-5">
+          Make My Marriage
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-surface mb-3">
+          A calm moment, then back to planning.
+        </h2>
+<p class="font-body-lg text-body-lg text-surface/90">
+          We'll have you back in your shared workspace in seconds.
+        </p>
+</div>
+</aside>
+</main>
+
+</body></html>

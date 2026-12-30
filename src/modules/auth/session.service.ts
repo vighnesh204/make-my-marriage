@@ -26,8 +26,9 @@ export async function requireSession(token: string | undefined) {
   return session;
 }
 
-export async function logout(token: string | undefined) {
-  const { sessionId, userId } = await requireSession(token);
+export type AuthenticatedSession = Awaited<ReturnType<typeof requireSession>>;
+
+export async function logout({ sessionId, userId }: AuthenticatedSession) {
   // Another request may already have revoked this session.
   if (!await deleteActiveSession(sessionId, userId)) throw new UnauthenticatedError();
 }

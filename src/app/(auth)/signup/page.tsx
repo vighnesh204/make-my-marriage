@@ -25,10 +25,10 @@ function SignupPortrait() {
   );
 }
 
-export default function SignupPage() {
+export default function SignupPage({ searchParams }: PageProps<"/signup">) {
   return (
     <>
-      <AuthPanel mode="signup" />
+      <AuthPanel mode="signup" searchParams={searchParams} />
       <SignupPortrait />
     </>
   );

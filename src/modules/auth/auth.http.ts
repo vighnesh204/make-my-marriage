@@ -2,17 +2,18 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { accessFailure, requireApiSession } from "@/server/auth/authorization";
 import { expiredSessionCookie, SESSION_COOKIE, sessionCookie } from "@/server/auth/session";
 import { readJson } from "@/server/http/validation";
 import { isSameOrigin } from "@/server/security/origin";
 import { createAuthLimiter } from "@/server/security/rate-limit";
 import { fieldErrors, INVALID_CREDENTIALS, parseAuthInput, type AuthErrors, type AuthMode } from "./auth.schema";
 import { getCurrentUser, login, signup } from "./auth.service";
-import { logout, UnauthenticatedError } from "./session.service";
+import { logout } from "./session.service";
 
 const limits = { login: createAuthLimiter(), signup: createAuthLimiter() };
 
-function authResponses(operation: AuthMode | "me" | "logout") {
+export function authResponses(operation: AuthMode | "me" | "logout" | "forgot-password" | "reset-password") {
   const started = Date.now();
   const requestId = randomUUID();
   const headers = { "Cache-Control": "private, no-store", "X-Request-Id": requestId };
@@ -38,7 +39,7 @@ function authResponses(operation: AuthMode | "me" | "logout") {
     return failure(503, "INTERNAL_ERROR", "Authentication is temporarily unavailable.");
   }
 
-  return { success, failure, unavailable };
+  return { success, failure, unavailable, requestId };
 }
 
 export async function handleAuth(request: Request, operation: AuthMode) {
@@ -58,7 +59,7 @@ export async function handleAuth(request: Request, operation: AuthMode) {
     if (!input.success) {
       return failure(400, "VALIDATION_ERROR", "Invalid request data.", fieldErrors(input.error));
     }
-    if (!limiter.allowEmail(input.data.email)) return throttled();
+    if (!limiter.allowAttempt(input.data.email.toLowerCase())) return throttled();
 
     const result = input.mode === "login" ? await login(input.data) : await signup(input.data);
     if (!result) {
@@ -79,7 +80,6 @@ const emptyPayload = z.strictObject({});
 export async function handleSession(request: NextRequest, operation: "me" | "logout") {
   const { success, failure, unavailable } = authResponses(operation);
   const isLogout = operation === "logout";
-  const token = request.cookies.get(SESSION_COOKIE)?.value;
   try {
     if (isLogout && !isSameOrigin(request)) {
       return failure(403, "FORBIDDEN", "Invalid request origin.");
@@ -88,15 +88,19 @@ export async function handleSession(request: NextRequest, operation: "me" | "log
       return failure(400, "VALIDATION_ERROR", "This endpoint accepts no parameters.");
     }
 
-    if (!isLogout) return success({ data: await getCurrentUser(token) });
-    await logout(token);
+    const session = await requireApiSession(request);
+    if (!isLogout) return success({ data: await getCurrentUser(session) });
+    await logout(session);
     const response = success({ success: true });
     response.cookies.set(expiredSessionCookie());
     return response;
   } catch (error) {
-    if (!(error instanceof UnauthenticatedError)) return unavailable();
-    const response = failure(401, "UNAUTHENTICATED", "Please sign in to continue.");
-    if (isLogout && token !== undefined) response.cookies.set(expiredSessionCookie());
+    const problem = accessFailure(error);
+    if (!problem) return unavailable();
+    const response = failure(problem.status, problem.code, problem.message);
+    if (isLogout && problem.status === 401 && request.cookies.has(SESSION_COOKIE)) {
+      response.cookies.set(expiredSessionCookie());
+    }
     return response;
   }
 }

@@ -23,6 +23,10 @@ export const signupSchema = z.strictObject({
   }, PASSWORD_HINT),
 });
 
+export const forgotPasswordSchema = signupSchema.pick({ email: true });
+export const resetTokenSchema = z.string().regex(/^[\w-]{43}$/);
+export const resetPasswordSchema = signupSchema.pick({ password: true }).extend({ token: resetTokenSchema });
+
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type AuthErrors = Partial<Record<keyof SignupInput, string>>;

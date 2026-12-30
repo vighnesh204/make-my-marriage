@@ -14,10 +14,18 @@ export async function findLoginUser(emailNormalized: string) {
   return User.findOne({ emailNormalized }).select("name email +passwordHash").lean().exec();
 }
 
-export async function insertSession(userId: Types.ObjectId, tokenHash: string, expiresAt: Date) {
-  await connectDatabase();
+export async function insertSession(userId: Types.ObjectId, passwordHash: string, tokenHash: string, expiresAt: Date) {
+  const db = await connectDatabase();
   await Session.init();
-  await new Session({ userId, tokenHash, expiresAt }).save();
+  return db.transaction(async (session) => {
+    // Serialize login with password changes so an old password cannot start a late session.
+    const current = await User.updateOne(
+      { _id: userId, passwordHash }, { $currentDate: { updatedAt: true } }, { session, timestamps: false },
+    );
+    if (!current.matchedCount) return false;
+    await new Session({ userId, tokenHash, expiresAt }).save({ session });
+    return true;
+  });
 }
 
 export async function findActiveSession(tokenHash: string) {

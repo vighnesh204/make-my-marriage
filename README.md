@@ -33,7 +33,23 @@ The dummy values cannot create accounts. The API returns a generic failure until
 
 Signup accepts a name, email and a 15–128 character password. Login normalizes the email, verifies the salted scrypt hash and checks for an existing wedding membership. Both endpoints issue a fresh seven-day HttpOnly cookie and store the token HMAC.
 
-Signup and Login each limit requests to 60 per process per minute and five valid submissions per normalized email in the same window. These limits reset on restart. Agree on shared counters before running multiple instances.
+Signup, Login, Forgot Password and Reset Password each limit requests to 60 per process per minute. Each allows five valid submissions per normalized email or, for Reset Password, per token in the same window. These limits reset on restart. Agree on shared counters before running multiple instances.
+
+### Password recovery in development
+
+**Forgot password?** on Login opens `/forgot-password`. Valid requests receive the same response for registered and unknown addresses. Next.js schedules the lookup and delivery after responding. Delivery is best effort. A failed send discards its token and users can request another link.
+
+The local email adapter keeps the latest message per recipient for up to 50 recipients in process memory. There is no inbox route, real delivery, external provider or additional configuration. Use `npm test` to exercise the flow with isolated accounts. The recovery tests take the message directly from memory and never print the link. Restarting the process discards the mailbox. Production recovery requests return 503 until a production transport is supplied.
+
+Links use the configured application origin and a URL fragment. The reset page submits the token in a POST body. The database stores only its HMAC. A link expires after 30 minutes. A successful reset changes the password, consumes outstanding links and revokes that user’s sessions in one transaction. Signup, Login and password changes require transaction support.
+
+### Authentication guards and navigation
+
+The homepage reads the session on the server. Signed-in users visiting Login or Signup return to the homepage. The optional `next` parameter accepts only exact paths listed in [navigation.ts](src/modules/auth/navigation.ts), such as `/login?next=%2F%23workspace` for the homepage preview. Both forms use the same destination after success. Unknown paths, external URLs, auth pages and repeated parameters fall back to `/`.
+
+- Call `requirePageSession()` at a signed-in page entry point before fetching private data. This permits accounts without a wedding. Use `requireWeddingPage(path)` or `requireWeddingPage(path, "admin")` for wedding pages. Add destinations to the allowlist only when their routes exist.
+- In private API handlers call `requireApiSession(request)`, then pass the verified session to `requireWeddingMember` or `requireAdmin` as needed. Scope repository reads and writes to the returned wedding ID. Use `accessFailure` for 401 and 403 responses. Return 404 for inaccessible resources.
+- Keep password recovery, public wedding websites, invitations, RSVP and gallery tokens outside the account guards. Each public or token-based route must enforce its own publication or token rules.
 
 `GET /api/auth/me` returns the signed-in user and their current membership and wedding. Both wedding-related fields are `null` when there is no active wedding. The server checks expiry on each lookup, independently of MongoDB TTL cleanup. Use **Log out** on the homepage to test Login after Signup. It sends a same-origin `POST /api/auth/logout` that deletes only the current session and clears its cookie. Both endpoints return 401 for missing, invalid or expired sessions.
 
@@ -44,7 +60,7 @@ On Windows, `npm.cmd` can be used in place of `npm` in PowerShell. No global pro
 | `npm run dev` | Start the local development server |
 | `npm run typecheck` | Generate route types, then check TypeScript without emitting JS |
 | `npm run lint` | Run ESLint with Next.js Core Web Vitals and TypeScript rules |
-| `npm test` | Exercise Signup, Login, current user and Logout with Node's test runner and isolated database substitutes |
+| `npm test` | Exercise authentication and password recovery with Node's test runner, database substitutes and an in-memory mailbox |
 | `npm run build` | Create the production build in `.next/` |
 | `npm run start` | Serve an existing production build locally |
 
@@ -55,11 +71,12 @@ docs/                         Product and engineering references
 public/homepage/              Homepage imagery and shared monogram
 src/app/
   (marketing)/page.tsx        Public homepage
-  (auth)/                     Shared layout, Signup, Login and signed-in confirmation
-  api/auth/                   Signup, Login, current user and Logout handlers
+  (auth)/                     Shared layout, Signup, Login and password recovery
+  api/auth/                   Account, session and recovery handlers
   layout.tsx                  Document shell and metadata
   globals.css                 Light-only Tailwind theme, typography and focus styles
 src/modules/auth/             Auth forms, validation, account and session persistence
+src/modules/email/            Password reset email in HTML and plain text
 src/modules/members/          Read-only membership lookup by authenticated user
 src/modules/wedding/          Read-only wedding summary for the current membership
 src/server/                   Configuration, database connection and security helpers

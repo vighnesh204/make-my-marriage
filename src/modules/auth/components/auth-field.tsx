@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type AuthFieldProps = {
   name: string;
@@ -8,12 +8,13 @@ type AuthFieldProps = {
   placeholder: string;
   autoComplete: string;
   type?: "text" | "email" | "password";
-  hint?: string;
+  hint?: ReactNode;
+  describedBy?: string;
   error?: string;
 };
 
 export function AuthField({
-  name, label, placeholder, autoComplete, type = "text", hint, error,
+  name, label, placeholder, autoComplete, type = "text", hint, describedBy, error,
 }: AuthFieldProps) {
   const [revealed, setRevealed] = useState(false);
   const password = type === "password";
@@ -24,7 +25,9 @@ export function AuthField({
         <label htmlFor={name} className="text-sm font-semibold lg:text-[13px] lg:leading-[18px]">
           {label}
         </label>
-        {hint && !error && <span id={name + "-help"} className="text-xs text-muted">{hint}</span>}
+        {hint && (!error || typeof hint !== "string") && (
+          <span id={typeof hint === "string" ? name + "-help" : undefined} className="text-xs text-muted">{hint}</span>
+        )}
       </div>
       <div className="relative">
         <input
@@ -37,7 +40,7 @@ export function AuthField({
           placeholder={placeholder}
           required
           aria-invalid={!!error}
-          aria-describedby={error || hint ? name + "-help" : undefined}
+          aria-describedby={error || typeof hint === "string" ? name + "-help" : describedBy}
           className={`h-12 w-full rounded-xl border border-border bg-surface px-4 text-base placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none aria-invalid:border-primary lg:h-11 lg:text-sm ${password ? "pr-12" : ""}`}
         />
         {password && (

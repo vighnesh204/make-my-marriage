@@ -43,10 +43,10 @@ function CelebrationPreview() {
   );
 }
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <>
-      <AuthPanel mode="login" />
+      <AuthPanel mode="login" searchParams={searchParams} />
       <CelebrationPreview />
     </>
   );

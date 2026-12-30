@@ -1,8 +1,8 @@
 {
   "projectId": "11104371800523081508",
   "title": "Make My Marriage Landing Page",
-  "updated": "2026-12-29T17:54:05.509979Z",
-  "retrieved": "2026-12-29T18:09:29.250Z",
+  "updated": "2026-12-30T05:24:18.395740Z",
+  "retrieved": "2026-12-30T05:32:19.489Z",
   "designSystems": [
     {
       "resource": "assets/608090cdb1ce4d11aa36096dbb301335",
@@ -340,6 +340,106 @@
         1024
       ],
       "listed": false
+    },
+    {
+      "id": "0731ead926f24e549e99535e13425ad9",
+      "name": "Make My Marriage — Reset Password (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "ca23f7001d7f4ac8ad6ca36c339c2949",
+      "name": "Make My Marriage — Check Your Email (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "7146cf3c7769404fb004e74aadc47906",
+      "name": "Make My Marriage — Password Reset Successful (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "d18b3f19fffe4e8d91492b5c5917954f",
+      "name": "Make My Marriage — Forgot Password (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "f5531f3e53b64911ab1334e6f1527a7d",
+      "name": "Make My Marriage — Invalid or Expired Reset Link (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "409a77ed43264e43a38dd732a473ac61",
+      "name": "Make My Marriage — Forgot Password (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "f59dc511e11b42a0b7bf5c3c8303598a",
+      "name": "Make My Marriage — Password Reset Successful (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "5a172851efcb40dcb38d581b4cfb83f8",
+      "name": "Make My Marriage — Reset Password (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "f36fc4a19d00436d8bc70f90bccebc34",
+      "name": "Make My Marriage — Check Your Email (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "d7b3a2760fa14ce3a2f51e8d8d6b76b0",
+      "name": "Make My Marriage — Invalid or Expired Reset Link (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
     }
   ],
   "files": [
@@ -428,6 +528,176 @@
       "width": 585,
       "height": 1326,
       "format": "jpeg"
+    },
+    {
+      "id": "0731ead926f24e549e99535e13425ad9",
+      "path": "authentication/reset-password/mobile-reference.html",
+      "bytes": 5367,
+      "sha256": "731222affc3de5a6cff84ebb5dfa47b970e5fb2735c0c4ada449f05ed0c2439d",
+      "sourceBytes": 16061,
+      "removedAttributes": 2
+    },
+    {
+      "id": "0731ead926f24e549e99535e13425ad9",
+      "path": "authentication/reset-password/mobile.png",
+      "bytes": 129872,
+      "sha256": "dbc6170eb1fde918c7b8f64422ef89f2a4be1839082d36b7408e399b359b8119",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "ca23f7001d7f4ac8ad6ca36c339c2949",
+      "path": "authentication/forgot-password/mobile-success-reference.html",
+      "bytes": 2850,
+      "sha256": "2e3ad31a62b104c20159111a79b12d8a2abceca84f919519f6145443077fd38f",
+      "sourceBytes": 9639,
+      "removedAttributes": 4
+    },
+    {
+      "id": "ca23f7001d7f4ac8ad6ca36c339c2949",
+      "path": "authentication/forgot-password/mobile-success.png",
+      "bytes": 98932,
+      "sha256": "b1400639b9e23b9add13a5e5655c7c32ead5910160af1467e641279ef5ef8569",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "7146cf3c7769404fb004e74aadc47906",
+      "path": "authentication/reset-password/mobile-success-reference.html",
+      "bytes": 2323,
+      "sha256": "57c928f730e5c9057ab6b5e4e83db0bb5d9cf9b9ca20c42cb3cd0dbc9054d795",
+      "sourceBytes": 10067,
+      "removedAttributes": 3
+    },
+    {
+      "id": "7146cf3c7769404fb004e74aadc47906",
+      "path": "authentication/reset-password/mobile-success.png",
+      "bytes": 90660,
+      "sha256": "4993e4845b75bbd04aa2c1bb57036a7a72f0689a5bb893f6c1ee1065f74bc27f",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "d18b3f19fffe4e8d91492b5c5917954f",
+      "path": "authentication/forgot-password/mobile-reference.html",
+      "bytes": 3480,
+      "sha256": "f7dc910d9078e360d2c5afee025fb3ee83ce426167d12d5c1450dbfcd0ebc561",
+      "sourceBytes": 11996,
+      "removedAttributes": 4
+    },
+    {
+      "id": "d18b3f19fffe4e8d91492b5c5917954f",
+      "path": "authentication/forgot-password/mobile.png",
+      "bytes": 104161,
+      "sha256": "7cd29ddc5856fde38760777b0d942eb4bcff98ab33a4f890bd102399ad23b025",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "f5531f3e53b64911ab1334e6f1527a7d",
+      "path": "authentication/reset-password/mobile-invalid-reference.html",
+      "bytes": 2545,
+      "sha256": "39cff002da8c58b05395d705e41bd8595889da432d063f6c0726d053ef19ac29",
+      "sourceBytes": 8655,
+      "removedAttributes": 3
+    },
+    {
+      "id": "f5531f3e53b64911ab1334e6f1527a7d",
+      "path": "authentication/reset-password/mobile-invalid.png",
+      "bytes": 104607,
+      "sha256": "c1a828791c0ae232d2b897dfad483c311071acf0e9449475d70517c6d32b8005",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "409a77ed43264e43a38dd732a473ac61",
+      "path": "authentication/forgot-password/desktop-reference.html",
+      "bytes": 5192,
+      "sha256": "71638d9192a1e739cfc92883f9365d6b9c7d878faa270abdc37dffa2a58bc0ad",
+      "sourceBytes": 14664,
+      "removedAttributes": 7
+    },
+    {
+      "id": "409a77ed43264e43a38dd732a473ac61",
+      "path": "authentication/forgot-password/desktop.png",
+      "bytes": 3109580,
+      "sha256": "1ee21e262a03f4db8880d5fce5fdbbd2766a9cfdf4fa76d4f13d2b3d18b705cc",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "f59dc511e11b42a0b7bf5c3c8303598a",
+      "path": "authentication/reset-password/desktop-success-reference.html",
+      "bytes": 3228,
+      "sha256": "0ce96f9cd242d9fd7978154a1694a45eb4a701d6beea659118fa335782a33f9a",
+      "sourceBytes": 9675,
+      "removedAttributes": 7
+    },
+    {
+      "id": "f59dc511e11b42a0b7bf5c3c8303598a",
+      "path": "authentication/reset-password/desktop-success.png",
+      "bytes": 3079331,
+      "sha256": "c45fbf72c861480e3892c3b1939533c8cf55008791b58f9d02f24c3a2ba54ba0",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "5a172851efcb40dcb38d581b4cfb83f8",
+      "path": "authentication/reset-password/desktop-reference.html",
+      "bytes": 4878,
+      "sha256": "a66c5c52c4eb13e296460fa230853f65129b5e0fda0527bf29d32e991f61fdd9",
+      "sourceBytes": 14984,
+      "removedAttributes": 4
+    },
+    {
+      "id": "5a172851efcb40dcb38d581b4cfb83f8",
+      "path": "authentication/reset-password/desktop.png",
+      "bytes": 3144598,
+      "sha256": "2f55d4c1646033991e1093a32f1dceb08fcd3acb0495bf19f68a83169739e5ac",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "f36fc4a19d00436d8bc70f90bccebc34",
+      "path": "authentication/forgot-password/desktop-success-reference.html",
+      "bytes": 3936,
+      "sha256": "143e469a08c26a0d2aac986397512a833ccb2a475dc173d69afee9ff77668b68",
+      "sourceBytes": 11231,
+      "removedAttributes": 5
+    },
+    {
+      "id": "f36fc4a19d00436d8bc70f90bccebc34",
+      "path": "authentication/forgot-password/desktop-success.png",
+      "bytes": 3095321,
+      "sha256": "40d044eb6b11185b731314dd2d6422734aa96af898129a3ed880157262834d54",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "d7b3a2760fa14ce3a2f51e8d8d6b76b0",
+      "path": "authentication/reset-password/desktop-invalid-reference.html",
+      "bytes": 2814,
+      "sha256": "40ab223a144484c3be618d6a5a6cf014046f395116c81a091268082c85917992",
+      "sourceBytes": 8994,
+      "removedAttributes": 5
+    },
+    {
+      "id": "d7b3a2760fa14ce3a2f51e8d8d6b76b0",
+      "path": "authentication/reset-password/desktop-invalid.png",
+      "bytes": 3134781,
+      "sha256": "4b4d771cc1e604401beec0aeb41d2b1a368180f8b7b913508dd53c66ac1c3be7",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
     }
   ]
 }

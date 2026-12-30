@@ -1,23 +1,9 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { registerHooks } from "node:module";
+import "./register-source.mjs";
+import { withPageToken } from "./page-runtime.mjs";
 import { test } from "node:test";
 import mongoose from "mongoose";
-
-// Node's native TypeScript runner needs the same source aliases as Next.
-const src = new URL("../../src/", import.meta.url);
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "next/server") return next("next/server.js", context);
-    if (specifier.startsWith("@/")) {
-      return next(new URL(specifier.slice(2) + ".ts", src).href, context);
-    }
-    if (context.parentURL?.startsWith(src.href) && specifier.startsWith(".")) {
-      return next(specifier + ".ts", context);
-    }
-    return next(specifier, context);
-  },
-});
 
 const { POST } = await import("@/app/api/auth/signup/route");
 const { POST: login } = await import("@/app/api/auth/login/route");
@@ -29,6 +15,9 @@ const { GET: me } = await import("@/app/api/auth/me/route");
 const { POST: logout } = await import("@/app/api/auth/logout/route");
 const { resolveSession } = await import("@/modules/auth/session.service");
 const { createSession } = await import("@/server/auth/session");
+const { authPath, postAuthDestination } = await import("@/modules/auth/navigation");
+const { accessFailure, requireAdmin, requireApiSession, requireWeddingMember } = await import("@/server/auth/authorization");
+const { guardAuthPage, getPageSession, requirePageSession, requireWeddingPage } = await import("@/server/auth/current-user");
 const origin = "https://test.invalid";
 process.env.NEXT_PUBLIC_APP_URL = origin;
 process.env.MONGODB_URI = "mongodb://test.invalid/signup_test";
@@ -152,6 +141,10 @@ async function mockLogin(t) {
   t.mock.method(mongoose, "connect", async () => mongoose);
   t.mock.method(Session, "init", async () => {});
   const save = t.mock.method(Session.prototype, "save", async function () { return this; });
+  t.mock.method(mongoose.connection, "transaction", (work) => work({}));
+  t.mock.method(User, "updateOne", async (filter) => ({
+    matchedCount: filter._id.equals(account._id) && filter.passwordHash === account.passwordHash ? 1 : 0,
+  }));
   t.mock.method(User, "findOne", (filter) => {
     const query = User.find();
     query.exec = async () => {
@@ -364,4 +357,87 @@ test("logout keeps the cookie on database failure and rejects a concurrent revoc
   assert.ok(!(await failed.text()).includes("private detail"));
   remove.mock.mockImplementationOnce(async () => ({ deletedCount: 0 }));
   assert.equal((await logout(request())).status, 401);
+});
+
+test("redirects only retain known homepage destinations and never forward private parameters", () => {
+  for (const value of [undefined, null, ["/#workspace", "/"], "//example.invalid", "/\\example.invalid",
+    "https://example.invalid", "javascript:alert(1)", "/%2Fexample.invalid", "%252F%252Fexample.invalid",
+    "/login", "/signup", "/forgot-password", "/reset-password", "/api/auth/me", "/app", "/create-wedding",
+    "/invite/example", "/?token=example", "/#workspace\n", "/#unknown"]) {
+    assert.equal(postAuthDestination(value), "/");
+  }
+  assert.equal(authPath("login", postAuthDestination("/login")), "/login");
+  assert.equal(authPath("signup", postAuthDestination("/#workspace")), "/signup?next=%2F%23workspace");
+});
+
+test("anonymous, invalid and expired sessions can sign in but cannot render private pages", async (t) => {
+  const { token, sessions } = sessionFixtures(t);
+  sessions[0].expiresAt = new Date(0);
+  for (const value of [undefined, "invalid", "x".repeat(43), token]) {
+    await withPageToken(value, async () => {
+      assert.deepEqual(await getPageSession(), { status: "anonymous" });
+      assert.equal(await guardAuthPage("/#workspace"), "/#workspace");
+      await assert.rejects(requirePageSession("/#workspace"), { destination: "/login?next=%2F%23workspace" });
+      await assert.rejects(requireWeddingPage("//example.invalid"), { destination: "/login" });
+    });
+    await assert.rejects(requireApiSession(sessionRequest(value)), (error) => accessFailure(error)?.status === 401);
+  }
+});
+
+test("signed-in accounts can access pre-membership pages and bypass both auth forms", async (t) => {
+  const { user, token, sessions } = sessionFixtures(t);
+  await withPageToken(token, async () => {
+    assert.deepEqual(await getPageSession(), {
+      status: "authenticated", name: user.name, expiresAt: sessions[0].expiresAt.getTime(),
+    });
+    await assert.rejects(guardAuthPage("/login"), { destination: "/" });
+    await assert.rejects(guardAuthPage("/#features"), { destination: "/#features" });
+    assert.ok((await requirePageSession()).userId.equals(user._id));
+    await assert.rejects(requireWeddingPage("/"), { destination: "/" });
+  });
+});
+
+test("member and admin permissions are scoped and rechecked on removal, role changes and deletion", async (t) => {
+  const { token, user, members, weddings } = sessionFixtures(t);
+  const id = () => new mongoose.Types.ObjectId();
+  const foreign = { _id: id(), weddingId: id(), userId: id(), role: "ADMIN" };
+  const member = { _id: id(), weddingId: id(), userId: user._id, role: "MANAGER" };
+  members.push(foreign, member);
+  const own = { _id: member.weddingId };
+  weddings.push({ _id: foreign.weddingId }, own);
+  const session = await requireApiSession(sessionRequest(token, {
+    headers: { "x-role": "ADMIN", "x-wedding-id": foreign.weddingId.toString() },
+  }));
+  const denied = (error) => accessFailure(error)?.status === 403;
+  assert.deepEqual(await requireWeddingMember(session), {
+    membershipId: member._id, userId: user._id, role: "MANAGER", weddingId: own._id,
+  });
+  await assert.rejects(requireAdmin(session), denied);
+  await assert.rejects(withPageToken(token, () => requireWeddingPage("/", "admin")), { destination: "/" });
+  member.role = "ADMIN";
+  assert.equal((await requireAdmin(session)).role, "ADMIN");
+  assert.ok((await withPageToken(token, () => requireWeddingPage("/", "admin"))).weddingId.equals(own._id));
+  own.deletedAt = new Date();
+  await assert.rejects(requireWeddingMember(session), denied);
+  own.deletedAt = null;
+  members.pop();
+  await assert.rejects(requireWeddingMember(session), denied);
+  assert.equal((await me(sessionRequest(token))).status, 200);
+  t.mock.method(mongoose.connection, "collection", () => { throw new Error("private detail"); });
+  await assert.rejects(withPageToken(token, () => requireWeddingPage("/")), {
+    message: "Wedding access is temporarily unavailable.",
+  });
+});
+
+test("database outages fail closed without login loops or private errors", async (t) => {
+  t.mock.method(mongoose, "connect", async () => { throw new Error("private detail"); });
+  const token = "a".repeat(43);
+  await withPageToken(token, async () => {
+    assert.deepEqual(await getPageSession(), { status: "unavailable" });
+    assert.equal(await guardAuthPage("/"), null);
+    await assert.rejects(requirePageSession(), { message: "Authentication is temporarily unavailable." });
+  });
+  const response = await me(sessionRequest(token));
+  assert.equal(response.status, 503);
+  assert.ok(!response.headers.has("location") && !(await response.text()).includes("private detail"));
 });

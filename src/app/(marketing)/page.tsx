@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   icons: { icon: "/homepage/monogram.svg" },
 };
 
-function PlanningLink({ signedIn }: { signedIn: boolean }) {
-  return signedIn
-    ? <ActionLink href="#workspace">Preview the workspace</ActionLink>
-    : <ActionLink href="/signup">Start Planning</ActionLink>;
+function PlanningLink({ showSignup }: { showSignup: boolean }) {
+  return showSignup
+    ? <ActionLink href="/signup">Start Planning</ActionLink>
+    : <ActionLink href="#workspace">Preview the workspace</ActionLink>;
 }
 
-function Hero({ signedIn }: { signedIn: boolean }) {
+function Hero({ showSignup }: { showSignup: boolean }) {
   return (
     <section className="px-4 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-28">
       <div className="hero-copy mx-auto max-w-4xl text-center">
@@ -36,7 +36,7 @@ function Hero({ signedIn }: { signedIn: boolean }) {
           Plan every celebration, manage every guest and bring your family together, all in one beautifully organized place.
         </p>
         <div className="mb-4 flex flex-col justify-center gap-4 sm:flex-row">
-          <PlanningLink signedIn={signedIn} />
+          <PlanningLink showSignup={showSignup} />
           <ActionLink href="#how-it-works" secondary>See how it works</ActionLink>
         </div>
         <p className="text-[13px] leading-5 text-copy">Private planning · Shared family tasks · Guest RSVPs</p>
@@ -46,7 +46,7 @@ function Hero({ signedIn }: { signedIn: boolean }) {
   );
 }
 
-function Closing({ signedIn }: { signedIn: boolean }) {
+function Closing({ showSignup }: { showSignup: boolean }) {
   return (
     <section data-reveal="" className="bg-blush/30 px-4 py-16 text-center sm:px-8 sm:py-20">
       <h2 className="mb-6 text-hero">
@@ -56,7 +56,7 @@ function Closing({ signedIn }: { signedIn: boolean }) {
       <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-copy">
         Bring your people, plans and celebrations together. Give yourselves more room to enjoy the wedding you’ve been dreaming about.
       </p>
-      <PlanningLink signedIn={signedIn} />
+      <PlanningLink showSignup={showSignup} />
     </section>
   );
 }
@@ -93,7 +93,7 @@ function Footer() {
 
 export default async function HomePage() {
   const session = await getPageSession();
-  const signedIn = session.status === "authenticated";
+  const showSignup = session.status === "anonymous";
   return (
     <div id="top" className="homepage text-sm leading-[1.57] antialiased">
       <HomepageMotion />
@@ -101,7 +101,7 @@ export default async function HomePage() {
       <a className="sr-only z-20 rounded-lg bg-surface p-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#main">Skip to content</a>
       <Header session={session} />
       <main id="main" tabIndex={-1}>
-        <Hero signedIn={signedIn} />
+        <Hero showSignup={showSignup} />
         <Planning />
         <Features />
         <Family />
@@ -109,7 +109,7 @@ export default async function HomePage() {
         <Journey />
         <Themes />
         <Privacy />
-        <Closing signedIn={signedIn} />
+        <Closing showSignup={showSignup} />
       </main>
       <Footer />
     </div>

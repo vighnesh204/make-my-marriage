@@ -1,19 +1,18 @@
 import "server-only";
-import type { Types } from "mongoose";
-import { findMembership } from "@/modules/members/membership.repository";
-import { findActiveWedding } from "@/modules/wedding/wedding.repository";
+import { getActiveMembership } from "@/modules/members/membership.service";
 import { hashPassword, verifyPassword } from "@/server/auth/password";
 import { createSession } from "@/server/auth/session";
 import { authSettings } from "@/server/env";
 import { emailExists, findLoginUser, insertAccount, insertSession } from "./auth.repository";
-import { requireSession } from "./session.service";
+import type { AuthenticatedSession } from "./session.service";
 import type { LoginInput, SignupInput } from "./auth.schema";
 
-async function getWeddingContext(userId: Types.ObjectId) {
-  const member = await findMembership(userId);
-  const wedding = member ? await findActiveWedding(member.weddingId) : null;
-  if (!member || !wedding) return { membership: null, wedding: null };
+export async function getCurrentUser({ userId, user }: AuthenticatedSession) {
+  const active = await getActiveMembership(userId);
+  if (!active) return { user, membership: null, wedding: null };
+  const { member, wedding } = active;
   return {
+    user,
     membership: { role: member.role },
     wedding: {
       id: wedding._id.toString(),
@@ -24,22 +23,17 @@ async function getWeddingContext(userId: Types.ObjectId) {
   };
 }
 
-export async function getCurrentUser(token: string | undefined) {
-  const { userId, user } = await requireSession(token);
-  return { user, ...await getWeddingContext(userId) };
-}
-
 export async function login({ email, password }: LoginInput) {
   const { key } = authSettings();
   const account = await findLoginUser(email.toLowerCase());
   const valid = await verifyPassword(password, account?.passwordHash);
   if (!account || !valid) return null;
 
-  const { wedding } = await getWeddingContext(account._id);
+  const active = await getActiveMembership(account._id);
   const { token, tokenHash, expiresAt } = createSession(key);
-  await insertSession(account._id, tokenHash, expiresAt);
+  if (!await insertSession(account._id, account.passwordHash, tokenHash, expiresAt)) return null;
   const user = { id: account._id.toString(), name: account.name, email: account.email };
-  return { data: { user, hasWedding: wedding !== null }, token, expiresAt };
+  return { data: { user, hasWedding: active !== null }, token, expiresAt };
 }
 
 export async function signup({ name, email, password }: SignupInput) {

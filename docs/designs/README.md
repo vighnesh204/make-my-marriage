@@ -26,4 +26,18 @@ PRD §9 and API §11 require a name, email and password. Successful signup start
 
 The listed Sign In frames use a sample celebration card on desktop and a single form on mobile. The app shares Signup’s monogram, local fonts, fields and motion. The sample card contains illustrative data. The form links back to `/signup` through “Start planning”.
 
-The live form provides loading and error feedback in place of the design preview controls. The approved Login contract covers email and password. Google authentication and password recovery are outside this milestone.
+The live form provides loading and error feedback in place of the design preview controls. The approved Login contract covers email and password. **Forgot password?** opens the recovery flow.
+
+## Password recovery
+
+The 2026-12-30 Stitch export includes five states at 1280 × 1024 and 390 × 884 CSS pixels. The screenshots are at 2×. Each state has sanitized markup in the same folder with the suffix `-reference.html`.
+
+| State | Desktop | Mobile |
+| --- | --- | --- |
+| Forgot password | [PNG](authentication/forgot-password/desktop.png) | [PNG](authentication/forgot-password/mobile.png) |
+| Check your inbox | [PNG](authentication/forgot-password/desktop-success.png) | [PNG](authentication/forgot-password/mobile-success.png) |
+| Reset password | [PNG](authentication/reset-password/desktop.png) | [PNG](authentication/reset-password/mobile.png) |
+| Password updated | [PNG](authentication/reset-password/desktop-success.png) | [PNG](authentication/reset-password/mobile-success.png) |
+| Invalid or expired link | [PNG](authentication/reset-password/desktop-invalid.png) | [PNG](authentication/reset-password/mobile-invalid.png) |
+
+The pages reuse the Signup portrait and working homepage monogram. The reset form follows Signup’s 15–128 character rule. The shared invalid-link layout distinguishes expiry from invalid or previously used links. The app omits mock support addresses and unverified security claims.
