@@ -6,6 +6,7 @@ import {
   fieldErrors, forgotPasswordSchema, PASSWORD_HINT, resetPasswordSchema, resetTokenSchema, type AuthErrors,
 } from "@/modules/auth/auth.schema";
 import { AuthField } from "@/modules/auth/components/auth-field";
+import { notifySessionChange } from "@/modules/auth/session-events";
 import { AuthHeader } from "./auth-header";
 
 type Mode = "forgot-password" | "reset-password";
@@ -123,6 +124,7 @@ export function RecoveryPanel({ mode }: { mode: Mode }) {
           setResult("sent");
         } else {
           window.history.replaceState(null, "", window.location.pathname);
+          notifySessionChange("changed");
           setResult("changed");
         }
       } else if (!forgot && ["INVALID_TOKEN", "TOKEN_EXPIRED"].includes(body.error?.code)) {

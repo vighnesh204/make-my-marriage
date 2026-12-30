@@ -1,0 +1,66 @@
+.decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--color-accent);
+}
+
+.decoration::before, .decoration::after {
+  content: "";
+  position: absolute;
+  width: 85vw;
+  height: 46vw;
+  border: 1px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 36px;
+  opacity: .25;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.decoration::before { left: -38vw; top: -43vw; }
+.decoration::after { right: -38vw; bottom: -43vw; }
+
+.decoration i {
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  background: currentColor;
+  opacity: .42;
+  transform: rotate(32deg);
+}
+.decoration i:nth-child(even) { transform: rotate(-42deg); color: var(--color-outline); }
+.decoration i:nth-child(3n) {
+  width: 12px;
+  height: 12px;
+  transform: none;
+  clip-path: polygon(50% 0, 61% 40%, 100% 50%, 61% 60%, 50% 100%, 39% 60%, 0 50%, 39% 40%);
+}
+
+.reveal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 54rem);
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decoration i { animation: fall 3s ease-out backwards; }
+  .reveal > * { animation: enter 650ms var(--ease-enter) backwards; }
+  .reveal > :nth-child(2) { animation-delay: 70ms; }
+  .reveal > :nth-child(3) { animation-delay: 140ms; }
+  .reveal > :nth-child(4) { animation-delay: 210ms; }
+  .reveal > :nth-child(5) { animation-delay: 280ms; }
+  .reveal > :nth-child(6) { animation-delay: 350ms; }
+  .reveal > :nth-child(n+7) { animation-delay: 420ms; }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes fall {
+  from { opacity: 0; translate: -24px -24vh; rotate: -140deg; }
+  35% { opacity: .8; }
+}

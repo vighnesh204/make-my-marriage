@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8">
+
+<title>Make My Marriage — Wedding Workspace Onboarding</title>
+
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="max-w-[390px] mx-auto min-h-screen px-margin-mobile py-6 flex flex-col justify-between">
+<div>
+
+<nav aria-label="State Preview Selector" class="mb-4 flex items-center justify-between gap-1 bg-surface-container-low border border-outline-variant/60 rounded-full p-1" id="state-selector-bar">
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-[11px] transition-all duration-150 text-on-surface-variant hover:text-on-surface" data-state="empty" type="button">Empty</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-[11px] transition-all duration-150 bg-primary-container text-on-primary shadow-sm" data-state="filled" type="button">Filled</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-[11px] transition-all duration-150 text-on-surface-variant hover:text-on-surface" data-state="loading" type="button">Loading</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-[11px] transition-all duration-150 text-on-surface-variant hover:text-on-surface" data-state="success" type="button">Success</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-[11px] transition-all duration-150 text-on-surface-variant hover:text-on-surface" data-state="error" type="button">Error</button>
+</nav>
+
+<header class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<img alt="Make My Marriage Logo" class="w-10 h-10 rounded-md object-cover border border-outline-variant"/>
+<div>
+<div class="font-headline-md text-headline-md text-primary leading-none">Make My Marriage</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">Wedding Workspace</div>
+</div>
+</div>
+</header>
+
+<section aria-label="Live Wedding Preview" class="mb-7">
+<div class="relative w-full h-[220px] rounded-xl overflow-hidden shadow-[0_8px_24px_-4px_rgba(38,35,38,0.12)] border border-outline-variant/60">
+<img alt="Editorial luxury wedding portrait" class="w-full h-full object-cover object-center transition-transform duration-700"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0 p-5 text-white">
+<p class="font-label-sm text-[10px] tracking-[0.14em] uppercase text-white/85 mb-1">
+              The Beginning of Forever
+            </p>
+<h2 class="font-headline-md text-[30px] leading-[34px] text-white mb-2 transition-all duration-200" id="preview-names">
+              Aarav &amp; Meera
+            </h2>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-[12px] text-white/90 mb-1.5">
+<span id="preview-date">14 February 2027</span>
+<span aria-hidden="true" class="text-white/50">•</span>
+<span id="preview-city">Pune, Maharashtra</span>
+<span aria-hidden="true" class="text-white/50">•</span>
+<span class="font-medium text-primary-fixed" id="preview-countdown">46 days to go</span>
+</div>
+<p class="font-headline-md italic text-[14px] text-white/80">
+              “Two people. One beautiful beginning.”
+            </p>
+</div>
+</div>
+</section>
+
+<main class="transition-opacity duration-300" id="form-view">
+<div class="mb-6">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1.5">
+            Let’s make it official.
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Every beautiful celebration starts with a little planning.
+          </p>
+</div>
+<form class="space-y-4" id="wedding-form" novalidate="">
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="bride-name">
+              Bride’s name <span class="text-primary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">person</span>
+<input aria-describedby="bride-name-error" class="w-full h-[46px] pl-10 pr-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors" id="bride-name" name="brideName" placeholder="e.g., Meera" required="" type="text" value="Meera"/>
+</div>
+<p class="hidden mt-1 font-body-sm text-[12px] text-error" id="bride-name-error" role="alert">Please enter the bride’s name.</p>
+</div>
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="groom-name">
+              Groom’s name <span class="text-primary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">person</span>
+<input aria-describedby="groom-name-error" class="w-full h-[46px] pl-10 pr-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors" id="groom-name" name="groomName" placeholder="e.g., Aarav" required="" type="text" value="Aarav"/>
+</div>
+<p class="hidden mt-1 font-body-sm text-[12px] text-error" id="groom-name-error" role="alert">Please enter the groom’s name.</p>
+</div>
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="wedding-title">
+              Wedding title <span class="font-normal text-on-surface-variant">(Optional)</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">favorite</span>
+<input class="w-full h-[46px] pl-10 pr-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors" id="wedding-title" name="weddingTitle" placeholder="e.g., Aarav &amp; Meera" type="text"/>
+</div>
+</div>
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="wedding-date">
+              Wedding date <span class="text-primary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">calendar_today</span>
+<input aria-describedby="wedding-date-error" class="w-full h-[46px] pl-10 pr-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors" id="wedding-date" name="weddingDate" required="" type="date" value="2027-02-14"/>
+</div>
+<p class="hidden mt-1 font-body-sm text-[12px] text-error" id="wedding-date-error" role="alert">Please select a wedding date.</p>
+</div>
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="wedding-city">
+              Wedding city/location <span class="text-primary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">location_on</span>
+<input aria-describedby="wedding-city-error" class="w-full h-[46px] pl-10 pr-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors" id="wedding-city" name="weddingCity" placeholder="e.g., Pune, Maharashtra" required="" type="text" value="Pune, Maharashtra"/>
+</div>
+<p class="hidden mt-1 font-body-sm text-[12px] text-error" id="wedding-city-error" role="alert">Please enter your wedding city or location.</p>
+</div>
+
+<div class="relative" id="timezone-wrapper">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="wedding-timezone">
+              Time zone <span class="text-primary-container">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">schedule</span>
+<input aria-autocomplete="list" aria-controls="timezone-list" aria-describedby="wedding-timezone-error" aria-expanded="false" autocomplete="off" class="w-full h-[46px] pl-10 pr-9 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors cursor-pointer" id="wedding-timezone" name="weddingTimezone" placeholder="Search time zone..." required="" role="combobox" type="text" value="India Standard Time (UTC+05:30), Asia/Kolkata"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[19px] text-outline pointer-events-none">expand_more</span>
+</div>
+<ul class="hidden absolute z-20 mt-1 w-full max-h-48 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg py-1" id="timezone-list" role="listbox"></ul>
+<p class="hidden mt-1 font-body-sm text-[12px] text-error" id="wedding-timezone-error" role="alert">Please select a time zone.</p>
+</div>
+
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="wedding-description">
+              Wedding description <span class="font-normal text-on-surface-variant">(Optional)</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-[19px] text-outline pointer-events-none">notes</span>
+<textarea class="w-full min-h-[88px] pl-10 pr-3.5 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/60 transition-colors resize-y" id="wedding-description" name="weddingDescription" placeholder="Share a note about your celebration, theme, or story..." rows="3"></textarea>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full h-[48px] bg-primary-container hover:bg-primary active:scale-[0.98] text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 shadow-sm" id="submit-btn" type="submit">
+<svg aria-hidden="true" class="hidden animate-spin h-4 w-4 text-on-primary" fill="none" id="submit-spinner" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span id="submit-btn-text">Create your wedding →</span>
+</button>
+<p class="mt-3 text-center font-body-sm text-body-sm text-on-surface-variant">
+              You can always update these details later.
+            </p>
+</div>
+</form>
+</main>
+
+<section class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-6 text-center shadow-[0_4px_20px_-2px_rgba(38,35,38,0.05)] transition-all duration-300" id="success-view">
+<div class="w-12 h-12 rounded-full bg-primary-fixed text-primary-container flex items-center justify-center mx-auto mb-4 animate-check-pop" id="success-check-circle">
+<span class="material-symbols-outlined text-[24px]">check</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">
+          Your wedding workspace is ready!
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+          Let the planning begin. We’ve set up your timeline and guest list workspace for <span class="font-semibold text-primary" id="success-names">Aarav &amp; Meera</span>.
+        </p>
+<button class="w-full h-[48px] bg-primary-container hover:bg-primary active:scale-[0.98] text-on-primary rounded-xl font-label-lg text-label-lg transition-all duration-200" id="enter-workspace-btn" type="button">
+          Enter Wedding Workspace →
+        </button>
+</section>
+</div>
+</div>
+
+</body></html>

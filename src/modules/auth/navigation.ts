@@ -3,6 +3,7 @@ import type { AuthMode } from "./auth.schema";
 
 // Add only implemented, non-auth destinations. A destination never grants access.
 const destination = z.enum([
+  "/create-wedding", "/celebration",
   "/", "/#workspace", "/#features", "/#how-it-works", "/#guests", "/#themes", "/#privacy",
 ]);
 

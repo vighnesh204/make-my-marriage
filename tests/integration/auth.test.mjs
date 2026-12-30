@@ -14,6 +14,7 @@ const { NextRequest } = await import("next/server");
 const { GET: me } = await import("@/app/api/auth/me/route");
 const { POST: logout } = await import("@/app/api/auth/logout/route");
 const { resolveSession } = await import("@/modules/auth/session.service");
+const { getMembershipContext } = await import("@/modules/members/membership.service");
 const { createSession } = await import("@/server/auth/session");
 const { authPath, postAuthDestination } = await import("@/modules/auth/navigation");
 const { accessFailure, requireAdmin, requireApiSession, requireWeddingMember } = await import("@/server/auth/authorization");
@@ -175,7 +176,7 @@ test("login rejects unknown accounts and incorrect passwords identically without
 test("login verifies a Signup hash and issues fresh sessions with a safe user projection", async (t) => {
   const { account, save } = await mockLogin(t);
   let hasWedding = false;
-  const { members, weddings } = mockWeddingReads(t);
+  const { members, weddings, reads } = mockWeddingReads(t);
   const wedding = { _id: new mongoose.Types.ObjectId() };
   weddings.push(wedding);
   const tokens = new Set();
@@ -195,6 +196,11 @@ test("login verifies a Signup hash and issues fresh sessions with a safe user pr
     tokens.add(token);
   }
   assert.equal(tokens.size, 2);
+  assert.deepEqual(reads, [
+    ["wedding_memberships", { _id: 0, weddingId: 1, role: 1 }],
+    ["wedding_memberships", { _id: 0, weddingId: 1, role: 1 }],
+    ["weddings", { _id: 1 }],
+  ]);
   save.mock.mockImplementationOnce(async () => { throw new Error("private persistence detail"); });
   const failed = await signIn(credentials);
   assert.equal(failed.status, 503);
@@ -240,17 +246,22 @@ function mockSessionQueries(t, sessions, users) {
 function mockWeddingReads(t) {
   const members = [];
   const weddings = [];
+  const reads = [];
   t.mock.method(mongoose.connection, "collection", (name) => {
     if (name === "wedding_memberships") {
-      return { findOne: async ({ userId }) => members.find((m) => m.userId.equals(userId)) ?? null };
+      return { findOne: async ({ userId }, { projection }) => {
+        reads.push([name, projection]);
+        return members.find((m) => m.userId.equals(userId)) ?? null;
+      } };
     }
     assert.equal(name, "weddings");
-    return { findOne: async (filter) => {
+    return { findOne: async (filter, { projection }) => {
+      reads.push([name, projection]);
       assert.equal(filter.deletedAt, null);
       return weddings.find((w) => w._id.equals(filter._id) && !w.deletedAt) ?? null;
     } };
   });
-  return { members, weddings };
+  return { members, weddings, reads };
 }
 
 function sessionFixtures(t) {
@@ -267,6 +278,47 @@ function sessionFixtures(t) {
   const remove = mockSessionQueries(t, sessions, users);
   return { user, users, sessions, issue, token, remove, ...mockWeddingReads(t) };
 }
+
+test("authorization, current user and celebration request only their scoped fields", async (t) => {
+  const { user, members, weddings, reads, token } = sessionFixtures(t);
+  const weddingId = new mongoose.Types.ObjectId();
+  members.push({ _id: new mongoose.Types.ObjectId(), userId: user._id, weddingId, role: "ADMIN" });
+  weddings.push({ _id: weddingId });
+  await requireWeddingMember(await requireApiSession(sessionRequest(token)));
+  assert.equal((await me(sessionRequest(token))).status, 200);
+  assert.equal((await getMembershipContext(user._id, "overview")).status, "active");
+  const member = { _id: 0, weddingId: 1, role: 1 };
+  const summary = { _id: 0, brideName: 1, groomName: 1, weddingDate: 1 };
+  assert.deepEqual(reads, [
+    ["wedding_memberships", { ...member, _id: 1 }],
+    ["weddings", { _id: 1 }],
+    ["wedding_memberships", member],
+    ["weddings", summary],
+    ["wedding_memberships", member],
+    ["weddings", {
+      ...summary, title: 1, description: 1, timeZone: 1, "location.formattedAddress": 1, "location.city": 1,
+    }],
+  ]);
+});
+
+test("missing, malformed and archived memberships fail closed without a second membership lookup", async (t) => {
+  const { user, members, weddings, reads } = sessionFixtures(t);
+  const lookup = () => getMembershipContext(user._id, "overview");
+  assert.deepEqual(await lookup(), { status: "none" });
+  const weddingId = new mongoose.Types.ObjectId();
+  const member = { userId: user._id, weddingId, role: "INVALID" };
+  members.push(member);
+  assert.deepEqual(await lookup(), { status: "unavailable" });
+  member.role = "ADMIN";
+  member.weddingId = weddingId.toString();
+  assert.deepEqual(await lookup(), { status: "unavailable" });
+  member.weddingId = weddingId;
+  weddings.push({ _id: weddingId, deletedAt: new Date() });
+  assert.deepEqual(await lookup(), { status: "unavailable" });
+  assert.deepEqual(reads.map(([name]) => name), [
+    "wedding_memberships", "wedding_memberships", "wedding_memberships", "wedding_memberships", "weddings",
+  ]);
+});
 
 test("me returns the signed-in user and only their current, active wedding", async (t) => {
   const { user, members, weddings, token } = sessionFixtures(t);
@@ -359,10 +411,11 @@ test("logout keeps the cookie on database failure and rejects a concurrent revoc
   assert.equal((await logout(request())).status, 401);
 });
 
-test("redirects only retain known homepage destinations and never forward private parameters", () => {
+test("redirects only retain known destinations and never forward private parameters", () => {
+  for (const path of ["/create-wedding", "/celebration"]) assert.equal(postAuthDestination(path), path);
   for (const value of [undefined, null, ["/#workspace", "/"], "//example.invalid", "/\\example.invalid",
     "https://example.invalid", "javascript:alert(1)", "/%2Fexample.invalid", "%252F%252Fexample.invalid",
-    "/login", "/signup", "/forgot-password", "/reset-password", "/api/auth/me", "/app", "/create-wedding",
+    "/login", "/signup", "/forgot-password", "/reset-password", "/api/auth/me", "/app", "/create-wedding?role=ADMIN",
     "/invite/example", "/?token=example", "/#workspace\n", "/#unknown"]) {
     assert.equal(postAuthDestination(value), "/");
   }
@@ -391,6 +444,7 @@ test("signed-in accounts can access pre-membership pages and bypass both auth fo
       status: "authenticated", name: user.name, expiresAt: sessions[0].expiresAt.getTime(),
     });
     await assert.rejects(guardAuthPage("/login"), { destination: "/" });
+    await assert.rejects(guardAuthPage(undefined), { destination: "/create-wedding" });
     await assert.rejects(guardAuthPage("/#features"), { destination: "/#features" });
     assert.ok((await requirePageSession()).userId.equals(user._id));
     await assert.rejects(requireWeddingPage("/"), { destination: "/" });

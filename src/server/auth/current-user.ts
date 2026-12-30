@@ -28,7 +28,7 @@ export async function getPageSession(): Promise<PageSession> {
 }
 
 export async function guardAuthPage(next: unknown) {
-  const destination = postAuthDestination(next);
+  const destination = next === undefined ? "/create-wedding" : postAuthDestination(next);
   const session = await getPageSession();
   if (session.status === "authenticated") redirect(destination);
   return session.status === "anonymous" ? destination : null;

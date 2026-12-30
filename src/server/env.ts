@@ -8,6 +8,15 @@ const settings = z.object({
 });
 
 // Validate lazily so public pages and builds never need database access.
+export function galleryEncryptionKey() {
+  const key = process.env.GALLERY_TOKEN_ENCRYPTION_KEY;
+  if (!key || !/^[a-f\d]{64}$/i.test(key) ||
+      key.toLowerCase() === process.env.SESSION_HMAC_KEY?.toLowerCase()) {
+    throw new Error("Gallery token protection is not configured.");
+  }
+  return Buffer.from(key, "hex");
+}
+
 export function authSettings() {
   const result = settings.safeParse(process.env);
   if (!result.success) throw new Error("Signup is not configured.");

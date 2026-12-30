@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { notifySessionChange } from "../session-events";
 
 export function LogoutButton({ onLoggedOut }: { onLoggedOut: () => void }) {
   const router = useRouter();
@@ -18,6 +19,7 @@ export function LogoutButton({ onLoggedOut }: { onLoggedOut: () => void }) {
           setFailed(true);
           return;
         }
+        notifySessionChange("logout");
         onLoggedOut();
         router.refresh();
       } catch {

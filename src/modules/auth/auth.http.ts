@@ -1,45 +1,20 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { accessFailure, requireApiSession } from "@/server/auth/authorization";
 import { expiredSessionCookie, SESSION_COOKIE, sessionCookie } from "@/server/auth/session";
+import { apiResponses } from "@/server/http/responses";
 import { readJson } from "@/server/http/validation";
 import { isSameOrigin } from "@/server/security/origin";
 import { createAuthLimiter } from "@/server/security/rate-limit";
-import { fieldErrors, INVALID_CREDENTIALS, parseAuthInput, type AuthErrors, type AuthMode } from "./auth.schema";
+import { fieldErrors, INVALID_CREDENTIALS, parseAuthInput, type AuthMode } from "./auth.schema";
 import { getCurrentUser, login, signup } from "./auth.service";
 import { logout } from "./session.service";
 
 const limits = { login: createAuthLimiter(), signup: createAuthLimiter() };
 
 export function authResponses(operation: AuthMode | "me" | "logout" | "forgot-password" | "reset-password") {
-  const started = Date.now();
-  const requestId = randomUUID();
-  const headers = { "Cache-Control": "private, no-store", "X-Request-Id": requestId };
-
-  function log(status: number, code?: string) {
-    console.info({
-      requestId, route: "/api/auth/" + operation, operation,
-      durationMs: Date.now() - started, status, code,
-    });
-  }
-
-  function failure(status: number, code: string, message: string, details?: AuthErrors) {
-    log(status, code);
-    return NextResponse.json({ error: { code, message, details } }, { status, headers });
-  }
-
-  function success(body: object, status = 200) {
-    log(status);
-    return NextResponse.json(body, { status, headers });
-  }
-
-  function unavailable() {
-    return failure(503, "INTERNAL_ERROR", "Authentication is temporarily unavailable.");
-  }
-
-  return { success, failure, unavailable, requestId };
+  return apiResponses("/api/auth/" + operation, operation, "Authentication is temporarily unavailable.");
 }
 
 export async function handleAuth(request: Request, operation: AuthMode) {

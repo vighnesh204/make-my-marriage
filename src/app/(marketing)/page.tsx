@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 function PlanningLink({ showSignup }: { showSignup: boolean }) {
   return showSignup
     ? <ActionLink href="/signup">Start Planning</ActionLink>
-    : <ActionLink href="#workspace">Preview the workspace</ActionLink>;
+    : <ActionLink href="/create-wedding">Open my wedding</ActionLink>;
 }
 
 function Hero({ showSignup }: { showSignup: boolean }) {

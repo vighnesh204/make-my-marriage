@@ -1,7 +1,7 @@
 import "server-only";
 import type { NextRequest } from "next/server";
 import { requireSession, UnauthenticatedError, type AuthenticatedSession } from "@/modules/auth/session.service";
-import { getActiveMembership } from "@/modules/members/membership.service";
+import { getMembershipContext } from "@/modules/members/membership.service";
 import { SESSION_COOKIE } from "./session";
 
 export class ForbiddenError extends Error {}
@@ -13,9 +13,9 @@ export function requireApiSession(request: NextRequest) {
 // Both page and API entry points pass their verified session, never a caller's wedding ID.
 export async function requireWeddingMember(session: AuthenticatedSession) {
   const { userId } = session;
-  const active = await getActiveMembership(userId);
-  if (!active) throw new ForbiddenError();
-  const { _id: membershipId, weddingId, role } = active.member;
+  const context = await getMembershipContext(userId, "access", { includeMembershipId: true });
+  if (context.status !== "active" || !context.member._id) throw new ForbiddenError();
+  const { _id: membershipId, weddingId, role } = context.member;
   return { userId, membershipId, weddingId, role };
 }
 

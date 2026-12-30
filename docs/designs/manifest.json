@@ -1,8 +1,8 @@
 {
   "projectId": "11104371800523081508",
   "title": "Make My Marriage Landing Page",
-  "updated": "2026-12-30T05:24:18.395740Z",
-  "retrieved": "2026-12-30T05:32:19.489Z",
+  "updated": "2026-12-30T09:07:11.697650Z",
+  "retrieved": "2026-12-30T09:10:36.724Z",
   "designSystems": [
     {
       "resource": "assets/608090cdb1ce4d11aa36096dbb301335",
@@ -440,6 +440,176 @@
         1024
       ],
       "listed": true
+    },
+    {
+      "id": "65870e22ff954f2fb8cf3d715a49545c",
+      "name": "Make My Marriage — Wedding Onboarding (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "588062e948ff48bab82f398433e034e6",
+      "name": "Make My Marriage — Wedding Onboarding (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        1227
+      ],
+      "listed": true
+    },
+    {
+      "id": "e862a3fc12fe4667b17158a3d0731c8d",
+      "name": "Wedding Creation — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "7c676ea347054cf497688a02fe29d24d",
+      "name": "Wedding Creation — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        1188
+      ],
+      "listed": true
+    },
+    {
+      "id": "bfee3d8e37c14b20a16ed1fcd896c096",
+      "name": "Cinematic editorial wedding photograph of a contemporary young Indian bride and groom, candid joyful romantic moment laughing together, wearing refined ivory and muted wine burgundy couture, warm golden-hour sunlight, shallow depth of field, warm champagne and muted burgundy color grading, composed with generous dark-toned negative space in the lower/left area for white editorial typography.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        286
+      ],
+      "listed": true
+    },
+    {
+      "id": "38bf8a42d4d14dca92319eea4b6240cf",
+      "name": "Wedding Reveal — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "98ae338c51c44153bb1b8ab8bf08d326",
+      "name": "Pure candid editorial wedding photograph of a contemporary young Indian bride and groom laughing together at golden hour, wearing refined ivory and muted wine burgundy couture, shallow depth of field, warm champagne tones, generous negative space on the left side. Pure photography only, no text, no words, no magazine layout, no watermarks.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        286
+      ],
+      "listed": true
+    },
+    {
+      "id": "e686e412e19a47259d554261152fc732",
+      "name": "Wedding Reveal — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "7dc6a33bbe764754852a6751e4e75a7c",
+      "name": "Wedding Celebration Overview — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "e88835683ccf4e039602b683f7be1ae6",
+      "name": "Wedding Celebration Overview — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "2c96b6d46d0e409a9c408eaf018e4d3b",
+      "name": "17. Empty Wedding Dashboard — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1841
+      ],
+      "listed": true
+    },
+    {
+      "id": "d8ba6d7b1d0a4877acfa48ced13b7874",
+      "name": "17. Empty Wedding Dashboard — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        2235
+      ],
+      "listed": true
+    },
+    {
+      "id": "21f353ed96e04dd98a019dba641f8ab0",
+      "name": "Make My Marriage — Wedding Onboarding (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        1176
+      ],
+      "listed": false
+    },
+    {
+      "id": "628bd41a5985415a9f41575e420fcae1",
+      "name": "Make My Marriage — Wedding Onboarding (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": false
+    },
+    {
+      "id": "6fd1b9d155494ef082f5c224976901cc",
+      "name": "Make My Marriage — Wedding Onboarding (Mobile)",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": false
+    },
+    {
+      "id": "c1613f227e7848f68d1fd55166d7a0e9",
+      "name": "Make My Marriage — Wedding Onboarding (Desktop)",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": false
+    },
+    {
+      "id": "f8e18acca4a0467dac41d1c40390a85c",
+      "name": "Vertical portrait cinematic editorial wedding photograph of a contemporary young Indian bride and groom, candid joyful romantic moment laughing together, wearing refined ivory and muted wine burgundy couture, warm golden-hour sunlight, shallow depth of field, warm champagne and muted burgundy color grading, couple framed in the upper-middle third with generous negative space in the lower third for white editorial typography.",
+      "type": "IMAGE",
+      "canvas": [
+        512,
+        917
+      ],
+      "listed": false
     }
   ],
   "files": [
@@ -698,6 +868,169 @@
       "width": 2560,
       "height": 2048,
       "format": "png"
+    },
+    {
+      "id": "7dc6a33bbe764754852a6751e4e75a7c",
+      "path": "wedding/celebration/desktop-reference.html",
+      "bytes": 5830,
+      "sha256": "7f7b7e44f30cf3289441d207e3489345c5f7662b2a0777b60df27a52d7d82cd8",
+      "sourceBytes": 21390,
+      "removedAttributes": 15
+    },
+    {
+      "id": "7dc6a33bbe764754852a6751e4e75a7c",
+      "path": "wedding/celebration/desktop.jpg",
+      "bytes": 17513,
+      "sha256": "2a8056ecd4e034e3b2408ce9ff15f6343450044a72bd27a0cbebf66df8dd2089",
+      "width": 1280,
+      "height": 1024,
+      "format": "jpeg"
+    },
+    {
+      "id": "e88835683ccf4e039602b683f7be1ae6",
+      "path": "wedding/celebration/mobile-reference.html",
+      "bytes": 6860,
+      "sha256": "8cd90ea20c5123c1aeca38044b12c57e2958d449820c57b84fd836347cc286d6",
+      "sourceBytes": 22383,
+      "removedAttributes": 15
+    },
+    {
+      "id": "e88835683ccf4e039602b683f7be1ae6",
+      "path": "wedding/celebration/mobile.jpg",
+      "bytes": 12706,
+      "sha256": "b40ce94f9727a12c33bc6d64f31a8facee51a1b1150c0b17de255358d62fc7b8",
+      "width": 390,
+      "height": 884,
+      "format": "jpeg"
+    },
+    {
+      "id": "98ae338c51c44153bb1b8ab8bf08d326",
+      "path": "wedding/celebration/portrait.jpg",
+      "bytes": 782547,
+      "sha256": "f90bb431cd95813dbc137e5db78f7b1963678a50a1029f9b092cebd55c7a643e",
+      "width": 1376,
+      "height": 768,
+      "format": "jpeg"
+    },
+    {
+      "id": "bfee3d8e37c14b20a16ed1fcd896c096",
+      "path": "wedding/celebration/wedding.jpg",
+      "bytes": 834648,
+      "sha256": "7fcaf7d0e156eaf10bfaf6f90cd3526390624de6bfa91eb3eaab37fb9155b85f",
+      "width": 1376,
+      "height": 768,
+      "format": "jpeg"
+    },
+    {
+      "id": "e862a3fc12fe4667b17158a3d0731c8d",
+      "path": "wedding/creation/desktop-reference.html",
+      "bytes": 12954,
+      "sha256": "55b5784ed25da69dc31599baf096dae02b84ebafa976a05b7220377edb191f7b",
+      "sourceBytes": 28255,
+      "removedAttributes": 8
+    },
+    {
+      "id": "e862a3fc12fe4667b17158a3d0731c8d",
+      "path": "wedding/creation/desktop.png",
+      "bytes": 2248435,
+      "sha256": "313aff27bdb08c65822f23ae4ca272ffa88fb199345bc040686ecf2b301f028e",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "7c676ea347054cf497688a02fe29d24d",
+      "path": "wedding/creation/mobile-reference.html",
+      "bytes": 10729,
+      "sha256": "be2ed5a0db46155e50ee8a769eb3bb04ad77c9aeba43dc06a88a05cee84af32a",
+      "sourceBytes": 24378,
+      "removedAttributes": 11
+    },
+    {
+      "id": "7c676ea347054cf497688a02fe29d24d",
+      "path": "wedding/creation/mobile.png",
+      "bytes": 580980,
+      "sha256": "b886d716a95dba243e66ecee7e7a593273d56516a0345efa30259131d87fafa0",
+      "width": 780,
+      "height": 2376,
+      "format": "png"
+    },
+    {
+      "id": "65870e22ff954f2fb8cf3d715a49545c",
+      "path": "wedding/creation/onboarding-desktop-reference.html",
+      "bytes": 13720,
+      "sha256": "ec22f3b76b23f81f4517a6866f520d418e25c3aca1b05be63ae512c35fb82a78",
+      "sourceBytes": 35061,
+      "removedAttributes": 2
+    },
+    {
+      "id": "65870e22ff954f2fb8cf3d715a49545c",
+      "path": "wedding/creation/onboarding-desktop.png",
+      "bytes": 2572721,
+      "sha256": "1f74d71024bcc283f8f4812ea6deffcda2b8759fea236026e3ba85d50aa24a18",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "588062e948ff48bab82f398433e034e6",
+      "path": "wedding/creation/onboarding-mobile-reference.html",
+      "bytes": 12704,
+      "sha256": "feb5443b442f5ff8c4f222c68d42e168fdfe6a4dc61b2d4e1dac2ca2dfba7755",
+      "sourceBytes": 31093,
+      "removedAttributes": 2
+    },
+    {
+      "id": "588062e948ff48bab82f398433e034e6",
+      "path": "wedding/creation/onboarding-mobile.png",
+      "bytes": 670097,
+      "sha256": "4dd171c65bcdad78a6820770c0c51d36dc744d88274abbb77a50bb5624bb2b27",
+      "width": 780,
+      "height": 2458,
+      "format": "png"
+    },
+    {
+      "id": "2c96b6d46d0e409a9c408eaf018e4d3b",
+      "path": "wedding/empty-dashboard/desktop-reference.html",
+      "bytes": 24193,
+      "sha256": "633dba117edde096b456516feea81ade4ac257cc239ef47f73d95487f2f34138",
+      "sourceBytes": 31566,
+      "removedAttributes": 16
+    },
+    {
+      "id": "2c96b6d46d0e409a9c408eaf018e4d3b",
+      "path": "wedding/empty-dashboard/desktop.png",
+      "bytes": 635448,
+      "sha256": "54b2e32532a26439d10307a5c9e8cb56d8c228cf2071eaa7abab8534ffabc6e7",
+      "width": 2560,
+      "height": 3682,
+      "format": "png"
+    },
+    {
+      "id": "d8ba6d7b1d0a4877acfa48ced13b7874",
+      "path": "wedding/empty-dashboard/mobile-reference.html",
+      "bytes": 18570,
+      "sha256": "74990f178d8e694ad263f7cfacf45448fe7498e3b5a91ef6b7c367cf177f5f87",
+      "sourceBytes": 25923,
+      "removedAttributes": 12
+    },
+    {
+      "id": "d8ba6d7b1d0a4877acfa48ced13b7874",
+      "path": "wedding/empty-dashboard/mobile.png",
+      "bytes": 373649,
+      "sha256": "7d679eea8f41ec9d83d27ac7e0950cb49239749b92bc5fb686943d94ab4728e8",
+      "width": 780,
+      "height": 4466,
+      "format": "png"
+    },
+    {
+      "id": "e862a3fc12fe4667b17158a3d0731c8d",
+      "path": "wedding/creation/portrait-desktop.jpg",
+      "bytes": 69936,
+      "sha256": "7ad44b69e40fa7ba365cdad6ae414537efcd5422c19708f5d9ead087a06d7a8d",
+      "width": 382,
+      "height": 512,
+      "format": "jpeg"
     }
   ]
 }

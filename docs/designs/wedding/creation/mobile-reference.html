@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8">
+
+<title>Wedding Creation — Make My Marriage</title>
+
+</head>
+<body class="bg-surface-container-low min-h-screen flex flex-col items-center justify-start py-4 px-2 antialiased text-on-surface">
+
+<div class="w-full max-w-[390px] mb-3 px-1">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-full p-1 flex items-center justify-between gap-0.5 shadow-sm overflow-x-auto">
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-colors" id="state-btn-empty" type="button">Empty</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-colors" id="state-btn-filled" type="button">Filled</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-colors" id="state-btn-error" type="button">Error</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-colors" id="state-btn-loading" type="button">Loading</button>
+<button class="state-pill flex-1 py-1 px-2 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-colors" id="state-btn-submit-error" type="button">Submit Error</button>
+</div>
+</div>
+
+<main class="w-full max-w-[390px] bg-background min-h-[844px] rounded-xl border border-outline-variant shadow-[0_4px_20px_-2px_rgba(38,35,38,0.05)] overflow-hidden flex flex-col">
+
+<header class="px-4 pt-5 pb-3 flex items-center gap-3">
+<img alt="Make My Marriage Logo" class="w-9 h-9 rounded-lg object-cover border border-outline-variant shrink-0"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary leading-tight">Make My Marriage</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Wedding Workspace</span>
+</div>
+</header>
+<div class="px-4 pb-8 flex-1 flex flex-col gap-5">
+
+<section class="relative w-full h-44 rounded-xl overflow-hidden border border-outline-variant shadow-[0_4px_20px_-2px_rgba(38,35,38,0.05)]">
+<img alt="Wedding couple preview" class="w-full h-full object-cover object-center"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-on-surface/35 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-0.5 text-on-primary">
+<span class="font-label-sm text-label-sm tracking-widest text-secondary-fixed">THE BEGINNING OF FOREVER</span>
+<h2 class="font-headline-md text-headline-md text-on-primary leading-tight" id="preview-names">Aarav &amp; Meera</h2>
+<p class="font-body-sm text-body-sm text-on-primary/90" id="preview-meta">14 February 2027 • Pune, Maharashtra • 46 days to go</p>
+</div>
+</section>
+
+<section class="flex flex-col gap-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Let’s make it official.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Every beautiful celebration starts with a little planning.</p>
+</section>
+
+<div class="hidden bg-error-container border border-error/30 rounded-xl p-3.5 flex items-start gap-2.5" id="submit-error-banner">
+<span class="material-symbols-outlined text-on-error-container text-[20px] shrink-0 mt-0.5" data-icon="error">error</span>
+<div class="flex-1 flex flex-col gap-0.5">
+<p class="font-label-md text-label-md text-on-error-container">Unable to create your workspace</p>
+<p class="font-body-sm text-body-sm text-on-error-container/90">We couldn’t save your wedding details due to a connection issue. Please try again.</p>
+</div>
+<button class="font-label-sm text-label-sm text-on-error-container underline shrink-0" type="button">Dismiss</button>
+</div>
+
+<form class="flex flex-col gap-4" id="wedding-form">
+
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="bride-name">
+            Bride’s name <span class="text-error">*</span>
+</label>
+<input class="w-full h-11 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="bride-name" placeholder="e.g. Meera Kapoor" type="text"/>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1" id="err-bride">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+            Please enter the bride’s name.
+          </p>
+</div>
+
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="groom-name">
+            Groom’s name <span class="text-error">*</span>
+</label>
+<input class="w-full h-11 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="groom-name" placeholder="e.g. Aarav Sharma" type="text"/>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1" id="err-groom">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+            Please enter the groom’s name.
+          </p>
+</div>
+
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="wedding-title">Wedding title</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Optional</span>
+</div>
+<input class="w-full h-11 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="wedding-title" placeholder="e.g. The Royal Pune Celebration" type="text"/>
+</div>
+
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="wedding-date">
+            Wedding date <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-11 px-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="wedding-date" type="date"/>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1" id="err-date">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+            Please select a wedding date.
+          </p>
+</div>
+
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="wedding-city">
+            Wedding city / location <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-outline text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="location_on">location_on</span>
+<input class="w-full h-11 pl-10 pr-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="wedding-city" placeholder="e.g. Pune, Maharashtra" type="text"/>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error flex items-center gap-1" id="err-city">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+            Please enter the wedding city or location.
+          </p>
+</div>
+
+<div class="flex flex-col gap-1.5 relative">
+<label class="font-label-md text-label-md text-on-surface" for="timezone-trigger">
+            Time zone <span class="text-error">*</span>
+</label>
+<button class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface flex items-center justify-between gap-2 text-left focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors" id="timezone-trigger" type="button">
+<span class="truncate" id="timezone-selected">India Standard Time (UTC+05:30), Asia/Kolkata</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0" data-icon="expand_more">expand_more</span>
+</button>
+
+<div class="hidden absolute left-0 right-0 top-[74px] z-30 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_12px_32px_-4px_rgba(38,35,38,0.08)] overflow-hidden" id="timezone-dropdown">
+<div class="p-2 border-b border-outline-variant bg-surface-container-low">
+<div class="relative">
+<span class="material-symbols-outlined text-outline text-[18px] absolute left-2.5 top-1/2 -translate-y-1/2" data-icon="search">search</span>
+<input class="w-full h-9 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container" id="timezone-search" placeholder="Search time zone..." type="text"/>
+</div>
+</div>
+<ul class="max-h-44 overflow-y-auto divide-y divide-outline-variant/40" id="timezone-list">
+
+</ul>
+</div>
+</div>
+
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="wedding-desc">Wedding description</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Optional</span>
+</div>
+<textarea class="w-full p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed/40 transition-colors resize-none" id="wedding-desc" placeholder="Share a short note about your celebrations, traditions, or vision..." rows="3"></textarea>
+</div>
+
+<div class="pt-2 flex flex-col items-center gap-2.5">
+<button class="w-full h-12 px-5 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors active:scale-[0.99]" id="submit-btn" type="submit">
+<span class="hidden w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin-slow" id="submit-spinner"></span>
+<span id="submit-label">Create your wedding →</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">You can always update these details later.</p>
+</div>
+</form>
+</div>
+</main>
+
+</body></html>

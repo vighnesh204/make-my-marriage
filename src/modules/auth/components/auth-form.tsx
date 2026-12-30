@@ -6,9 +6,12 @@ import {
   fieldErrors, INVALID_CREDENTIALS, parseAuthInput, PASSWORD_HINT, type AuthErrors, type AuthMode,
 } from "../auth.schema";
 import { authPath, type AuthDestination } from "../navigation";
+import { notifySessionChange } from "../session-events";
 import { AuthField } from "./auth-field";
 
-export function AuthForm({ mode, destination }: { mode: AuthMode; destination: AuthDestination }) {
+export function AuthForm({ mode, destination, onSignedIn }: {
+  mode: AuthMode; destination: AuthDestination; onSignedIn?: () => Promise<void>;
+}) {
   const isLogin = mode === "login";
   const endpoint = "/api/auth/" + mode;
   const [errors, setErrors] = useState<AuthErrors>({});
@@ -37,6 +40,12 @@ export function AuthForm({ mode, destination }: { mode: AuthMode; destination: A
       });
       if (response.status === (isLogin ? 200 : 201)) {
         form.reset();
+        notifySessionChange("changed");
+        if (onSignedIn) {
+          await onSignedIn();
+          setLoading(false);
+          return;
+        }
         // Load the destination with the new cookie and replace the form in history.
         window.location.replace(destination);
         return;
@@ -63,10 +72,11 @@ export function AuthForm({ mode, destination }: { mode: AuthMode; destination: A
   return (
     <>
       <h1 className="mb-2 text-[1.75rem] text-primary lg:text-[2.5rem] lg:text-foreground">
-        {isLogin ? "Welcome back." : "Let’s start planning."}
+        {onSignedIn ? "Sign in again" : isLogin ? "Welcome back." : "Let’s start planning."}
       </h1>
       <p className="mb-8 text-sm leading-[1.57] text-copy lg:mb-7">
-        {isLogin ? "Your wedding plans are right where you left them." : "Your entire wedding, beautifully organized in one shared space."}
+        {onSignedIn ? "Your session expired. Sign in with the same account to resume your draft in this tab."
+          : isLogin ? "Your wedding plans are right where you left them." : "Your entire wedding, beautifully organized in one shared space."}
       </p>
       <form
         action={endpoint}
@@ -108,12 +118,12 @@ export function AuthForm({ mode, destination }: { mode: AuthMode; destination: A
           </button>
         </fieldset>
       </form>
-      <p className="mt-8 text-center text-sm text-copy lg:absolute lg:bottom-7 lg:mt-0 lg:text-left">
+      {!onSignedIn && <p className="mt-8 text-center text-sm text-copy lg:absolute lg:bottom-7 lg:mt-0 lg:text-left">
         {isLogin ? "New to Make My Marriage?" : "Already have an account?"}{" "}
         <Link className="inline-block font-semibold text-primary underline-offset-4 hover:underline" href={authPath(isLogin ? "signup" : "login", destination)}>
           {isLogin ? "Start planning" : "Sign in"}
         </Link>
-      </p>
+      </p>}
     </>
   );
 }

@@ -2,9 +2,9 @@
 
 **Last updated 2026-12-30** · **Phase 1 — Foundation in progress** ([PRD §16](PRD.md#16-product-release-strategy))
 
-**Authentication development is complete.** The next milestone is [Wedding Creation and Onboarding](PRD.md#92-wedding-creation). Production email delivery and database verification remain open.
+**[Wedding Creation and Onboarding](PRD.md#92-wedding-creation) is complete on `dev`.** Authentication and wedding creation are complete for Phase 1. The [Phase 1 plan](PRD.md#phase-1-foundation) lists Wedding Members next, followed by the dashboard shell. Deployment remains pending.
 
-Visitors can explore the public homepage, create an account and sign in. Sessions survive refreshes. Signed-in visitors skip Login and Signup and can log out from the homepage on desktop or mobile. Password recovery works with a simulated development mailbox. The wedding workspace preview and the celebration card on Login use sample data.
+Visitors can explore the public homepage, create an account and sign in. Sessions survive refreshes. Signed-in visitors skip Login and Signup and can log out from the homepage on desktop or mobile. Password recovery works with a simulated development mailbox. The homepage preview and Login card use sample data. The signed-in wedding preview, countdown and celebration use the couple’s own details.
 
 ## Milestone history
 
@@ -12,11 +12,12 @@ Visitors can explore the public homepage, create an account and sign in. Session
 | --- | --- | --- | --- |
 | 2026-12-28 | Project scaffold | Next.js App Router, strict TypeScript, Tailwind CSS, ESLint and npm scripts. Added the initial app shell and product and engineering documents. | Local startup verified. Committed in `74e162a`. |
 | 2026-12-29 | Public homepage | Responsive `/` with workspace and guest previews, mobile navigation, local imagery and fonts, scroll animations and reduced-motion support. | Compared with Stitch and checked desktop and mobile layouts. Committed in `240fd4c`. |
-| 2026-12-29 | Signup | Homepage **Start Planning** links open `/signup`. The form and `POST /api/auth/signup` validate input, create a user and session together, and set an HttpOnly cookie. The latest [Signup design](designs/README.md#signup) adds a desktop wedding portrait and keeps the mobile form in one column. | Verified in Chromium and on development Atlas. Included in the authentication commit. |
-| 2026-12-29 | Login | Homepage **Sign In** and Signup link to `/login`. The [Sign In design](designs/README.md#login) shares Signup’s form, fields, branding and motion. `POST /api/auth/login` verifies credentials, checks membership and starts a fresh session. | Verified in Chromium and on development Atlas. Included in the authentication commit. |
-| 2026-12-29 | Current user and Logout | `GET /api/auth/me` returns the current user and optional wedding context. The homepage checks the session on the server. `POST /api/auth/logout` revokes the current session and clears its cookie. | Verified in Chromium and on development Atlas. Included in the authentication commit. |
-| 2026-12-30 | Password recovery | Login opens [Forgot Password](designs/README.md#password-recovery). The two recovery endpoints support an email link, a password change and revocation of all sessions for the account. | Verified with a simulated mailbox. Included in the recovery and guards commit. |
-| 2026-12-30 | Authentication guards and redirects | Shared server guards verify sessions, active wedding membership and Admin access. Signup and Login use an allowlist of homepage destinations. | Verified offline. Included in the recovery and guards commit. |
+| 2026-12-29 | Signup | Homepage **Start Planning** links open `/signup`. The form and `POST /api/auth/signup` validate input, create a user and session together, and set an HttpOnly cookie. The latest [Signup design](designs/README.md#signup) adds a desktop wedding portrait and keeps the mobile form in one column. | Verified in Chromium and on development Atlas. Committed in `197a740`. |
+| 2026-12-29 | Login | Homepage **Sign In** and Signup link to `/login`. The [Sign In design](designs/README.md#login) shares Signup’s form, fields, branding and motion. `POST /api/auth/login` verifies credentials, checks membership and starts a fresh session. | Verified in Chromium and on development Atlas. Committed in `197a740`. |
+| 2026-12-29 | Current user and Logout | `GET /api/auth/me` returns the current user and optional wedding context. The homepage checks the session on the server. `POST /api/auth/logout` revokes the current session and clears its cookie. | Verified in Chromium and on development Atlas. Committed in `197a740`. |
+| 2026-12-30 | Password recovery | Login opens [Forgot Password](designs/README.md#password-recovery). The two recovery endpoints support an email link, a password change and revocation of all sessions for the account. | Verified with a simulated mailbox. Committed in `4124c44`. |
+| 2026-12-30 | Authentication guards and redirects | Shared server guards verify sessions, active wedding membership and Admin access. Signup and Login use an allowlist of safe destinations. | Verified offline. Committed in `4124c44`. |
+| 2026-12-30 | Wedding Creation and Onboarding | The protected [creation form](designs/README.md#wedding-creation-and-onboarding) has a live preview. `POST /api/wedding` creates the wedding and first Admin together. `/celebration` shows saved details and a local-date countdown. | Committed on `dev`. Verified persistence and rollback on development Atlas. Follow-up refinements and all five QA fixes passed offline checks. |
 
 ## Signup verification
 
@@ -47,15 +48,26 @@ Visitors can explore the public homepage, create an account and sign in. Session
 - **Checks** — All 20 tests, type checking, lint and production build passed. The homepage and four authentication pages returned 200 for signed-out requests under `npm run dev`. Production requests with unsafe or repeated destinations redirected signed-in users to `/` with HTTP 307.
 - **Navigation** — Chromium verified Signup, Login, signed-in redirects, homepage sections, unsafe destination fallback, refresh and mobile Logout. Recovery remained accessible with an active session. Missing, malformed, unknown and expired sessions returned 401 from `/api/auth/me` and showed signed-out navigation.
 - **Authorization** — Offline tests covered accounts without a wedding, two wedding fixtures, Manager and Admin roles, changes to roles and membership, deleted weddings and database outages. The page guard tests substitute Next.js cookies and redirects.
-- **Limits** — There are no private wedding pages or wedding APIs yet. Public wedding sites, invitation, RSVP and gallery routes are also pending. Their future entry points must apply the appropriate member or independent guest checks. No live database was used for this milestone.
+- **Limits** — The guard milestone preceded the first private wedding routes. See the onboarding checks below. Public wedding sites, invitation, RSVP and gallery routes are also pending. Their future entry points must apply the appropriate member or independent guest checks. No live database was used for this milestone.
 
-## Next milestone — Wedding Creation and Onboarding
+## Wedding Creation and Onboarding verification
 
-1. Prompt signed-in users without a wedding membership for the bride’s name, groom’s name, wedding date and location.
-2. Implement [`POST /api/wedding`](API_DESIGN.md#17-wedding-creation). Create the wedding and its first Admin membership in one transaction. Enforce one wedding per user even for concurrent submissions.
-3. Update authentication redirects as destinations become available. Wedding Members and the dashboard shell follow in Phase 1.
+- **Navigation** — Signup and Login default to `/create-wedding`. Existing members proceed to `/celebration`. New users requesting the celebration first return to creation. The homepage opens the protected flow. Archived or unavailable memberships do not grant access or start a redirect loop.
+- **Persistence** — The server derives the creator from the session. Unique membership and slug indexes protect concurrent writes. The website starts unpublished. Gallery sharing and uploads stay disabled. The approved [gallery storage decision](CODEBASE_ARCHITECTURE.md) keeps a unique hash and an authenticated encrypted copy under a separate private key.
+- **Automated checks** — All 31 tests, type checking, lint and production build passed. [Auth tests](../tests/integration/auth.test.mjs) verify query fields, read counts and authorization. [Wedding tests](../tests/integration/wedding.test.mjs) cover validation, origin, stale account submissions, membership isolation, rollback, duplicate writes, slug collisions, token protection and local date changes across daylight saving transitions. Node still reports `MODULE_TYPELESS_PACKAGE_JSON` when loading TypeScript tests.
+- **Browser** — Compared local production pages with Stitch at desktop and mobile widths. Checked 320, 390, 768 and 1280 px, validation focus, draft retention on a failed save, retry, personalized details, reduced motion, repeat visits, Logout, Login, expiry and archived membership.
+- **Earlier Atlas verification** — The production build created weddings for three isolated development accounts. A fresh connection confirmed exactly three weddings and three matching ADMIN memberships. Each membership linked its user to the wedding they created. The two-account checks returned only the signed-in wedding even with a foreign ID in the URL or headers. Ordinary Mongoose reads and API responses excluded gallery secrets.
+- **Indexes and rollback** — Verified unique database indexes on website slug, gallery token hash, membership user ID and the wedding/user pair, plus indexes on creation time and wedding/role. Three simultaneous submissions for one account returned one 201 and two 409s. The driver recorded three transactional wedding inserts and two aborts. Only one wedding and one Admin membership persisted for that account. A second account with the same names and date received a distinct slug.
+- **Earlier Atlas browser checks** — Chromium verified Signup, wedding creation, saved details, refresh, Logout, returning Login and rejection of an expired session before TTL cleanup. The preview and celebration displayed the same local date and countdown.
+- **Current offline refinements** — Login and guards check active wedding existence. Current User reads a summary and the celebration reads the overview. One membership lookup distinguishes missing and unavailable records. The countdown follows the selected zone’s date boundary and refreshes when the tab becomes active. These changes were tested using in-memory fixtures only. The Atlas results above predate the refinements.
+- **Manual QA follow-up, 2026-12-30** — All five findings (WED-01 through WED-05) were resolved and verified offline in Chromium. A stale form returned 403 without creating a record, and Logout removed the other tab’s private view. Both onboarding pages recovered after simulated database failures. Same-account sign-in restored an expired draft in memory. A different account could not view it. Reload, tab closure and explicit Logout discard the draft. The date field uses one native picker.
+- **Scope** — Location is entered manually. Custom cover uploads are deferred to the media milestone.
 
-## Authentication release checks
+## Remaining work by milestone
 
-- Verify the updated Login transaction, password reset, session revocation and reset-token indexes on a transaction-capable database. The earlier Atlas checks covered the previous Login implementation.
-- Approve and verify a zero-cost production email transport, including delivery failures and retries. Review shared rate limits before running multiple instances.
+- **Dashboard shell** — Use Screen 17 as the reference. Send returning members directly to the dashboard once it exists. Until then, existing members see the celebration and saved details again.
+- **Wedding Members** — Extend authorization tests for Admin and Manager permissions, role changes, removals, the last Admin and cross-wedding access.
+- **Integration testing** — Add opt-in automated Atlas tests with isolated accounts and explicit database selection. Keep the default test suite offline.
+- **Gallery** — Define secure encryption key backup, recovery and rotation with re-encryption before sharing stable links.
+- **Multi-instance deployment** — Introduce shared rate limiting before scaling beyond a single process.
+- **Authentication release** — Verify password reset, session revocation after reset and reset-token indexes on a transaction-capable database. Approve a zero-cost production email transport and verify recovery delivery, failures and retries.

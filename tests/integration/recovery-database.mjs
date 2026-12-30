@@ -5,25 +5,35 @@ export function installRecoveryDatabase() {
   const users = [];
   const sessions = [];
   const tokens = [];
+  const weddings = [];
+  const members = [];
+  const tables = [users, sessions, tokens, weddings, members];
   const db = mongoose.connection;
-  const fixtures = { users, sessions, tokens, failRevocation: false };
+  const fixtures = { users, sessions, tokens, weddings, members, failRevocation: false };
   mongoose.connect = async () => mongoose;
   db.transaction = async (work) => {
-    const snapshots = [users, sessions, tokens].map((rows) => rows.map((row) => ({ ...row })));
+    const snapshots = tables.map((rows) => rows.map((row) => ({ ...row })));
     try {
       return await work({ fixture: true });
     } catch (error) {
-      [users, sessions, tokens].forEach((rows, i) => rows.splice(0, rows.length, ...snapshots[i]));
+      tables.forEach((rows, i) => rows.splice(0, rows.length, ...snapshots[i]));
       throw error;
     }
   };
   const originalCollection = db.collection.bind(db);
-  db.collection = (name, options) => name === "wedding_memberships"
-    ? { findOne: async () => null }
-    : originalCollection(name, options);
+  db.collection = (name, options) => {
+    const collection = originalCollection(name, options);
+    if (name === "wedding_memberships" || name === "weddings") {
+      const records = name === "weddings" ? weddings : members;
+      collection.findOne = async (filter) => records.find((row) => matches(row, filter)) ?? null;
+    }
+    return collection;
+  };
 
   function rows(model) {
     switch (model.modelName) {
+      case "Wedding": return weddings;
+      case "WeddingMembership": return members;
       case "User": return users;
       case "Session": return sessions;
       case "PasswordResetToken": return tokens;
@@ -32,6 +42,8 @@ export function installRecoveryDatabase() {
   }
   function matches(record, filter) {
     return Object.entries(filter).every(([key, value]) => {
+      if (value?.$in) return value.$in.includes(record[key]);
+      if (value?.$type === "objectId") return record[key] instanceof mongoose.Types.ObjectId;
       if (value?.$gt) return record[key] > value.$gt;
       if (value instanceof mongoose.Types.ObjectId) return value.equals(record[key]);
       if (value === null) return record[key] == null;
@@ -39,8 +51,17 @@ export function installRecoveryDatabase() {
     });
   }
   mongoose.Model.init = async function () { return this; };
-  mongoose.Model.prototype.save = async function () {
-    rows(this.constructor).push(this.toObject());
+  mongoose.Model.prototype.save = async function (options) {
+    const table = rows(this.constructor);
+    if (table === weddings || table === members) {
+      if (!options?.session?.fixture) throw new Error("Expected transaction");
+      await this.validate();
+      const field = table === weddings ? "website.slug" : "userId";
+      if (table.some((row) => table === weddings ? row.website.slug === this.website.slug : row.userId.equals(this.userId))) {
+        throw Object.assign(new Error("Duplicate"), { code: 11000, keyPattern: { [field]: 1 } });
+      }
+    }
+    table.push(this.toObject());
     return this;
   };
   mongoose.Model.create = async function (input) { return new this(input).save(); };
