@@ -1,0 +1,21 @@
+body:has(#workspace-drawer[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #workspace-drawer[open] {
+    animation: workspace-slide var(--motion-panel) var(--ease-enter);
+  }
+
+  .workspace-reveal {
+    animation: workspace-enter var(--motion-reveal) var(--ease-enter);
+  }
+}
+
+@keyframes workspace-slide {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes workspace-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}

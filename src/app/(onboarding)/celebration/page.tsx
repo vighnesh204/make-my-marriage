@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMembershipContext } from "@/modules/members/membership.service";
 import { Countdown } from "@/modules/wedding/components/countdown";
-import { CelebrationSession } from "@/modules/wedding/components/onboarding-session";
+import { WeddingSession } from "@/modules/wedding/components/wedding-session";
 import { WeddingIcon, type WeddingIconName } from "@/modules/wedding/components/wedding-icon";
 import { formatWeddingDate } from "@/modules/wedding/wedding-date";
 import { requirePageSession } from "@/server/auth/current-user";
@@ -40,7 +40,7 @@ export default async function CelebrationPage() {
   const { brideName, groomName, weddingDate, location, timeZone, title, description } = active.wedding;
   const place = location.formattedAddress || location.city || "";
   return (
-    <CelebrationSession userId={userId.toHexString()} weddingId={active.member.weddingId.toHexString()} expiresAt={expiresAt.getTime()}>
+    <WeddingSession destination="/celebration" userId={userId.toHexString()} weddingId={active.member.weddingId.toHexString()} role={active.member.role} expiresAt={expiresAt.getTime()}>
       <main className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-background px-6 py-10 text-center">
         <div aria-hidden="true" className={styles.decoration}>
           {Array.from({ length: 24 }, (_, index) => (
@@ -79,9 +79,12 @@ export default async function CelebrationPage() {
               <p>Your role · {active.member.role === "ADMIN" ? "Admin" : "Manager"}</p>
             </div>
           </details>
-          <Link href="/" className="mt-3 px-4 py-3 text-sm text-copy underline underline-offset-4 hover:text-primary">Return home</Link>
+          <nav aria-label="Wedding navigation" className="mt-3 flex flex-wrap justify-center text-sm">
+            <Link href="/app/settings/members" className="px-3 py-3 font-semibold text-primary underline-offset-4 hover:underline">Wedding Members</Link>
+            <Link href="/" className="px-3 py-3 text-copy underline underline-offset-4 hover:text-primary">Return home</Link>
+          </nav>
         </section>
       </main>
-    </CelebrationSession>
+    </WeddingSession>
   );
 }

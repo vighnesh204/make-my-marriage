@@ -25,6 +25,16 @@ export async function requireAdmin(session: AuthenticatedSession) {
   return member;
 }
 
+export async function requireRequestAdmin(request: NextRequest) {
+  const admin = await requireAdmin(await requireApiSession(request));
+  // A stale tab may carry another Admin's cookie. Headers can only narrow verified access.
+  const user = request.headers.get("X-Expected-User-Id");
+  const wedding = request.headers.get("X-Expected-Wedding-Id");
+  if ((user !== null && user !== admin.userId.toHexString()) ||
+      (wedding !== null && wedding !== admin.weddingId.toHexString())) throw new ForbiddenError();
+  return admin;
+}
+
 export function accessFailure(error: unknown) {
   if (error instanceof UnauthenticatedError) {
     return { status: 401, code: "UNAUTHENTICATED", message: "Please sign in to continue." };

@@ -1,0 +1,38 @@
+{
+  "previews": [
+    "admin",
+    "invitation-sent",
+    "manager",
+    "empty-pending"
+  ],
+  "labels": [
+    "4 active members · 2 pending invitations",
+    "You have Admin access",
+    "2 pending",
+    "4 active members",
+    "Manager view · Read-only member list",
+    "0 pending",
+    "4 active members · 0 pending invitations"
+  ],
+  "dialogs": {
+    "change-role": {
+      "title": "Change member role?",
+      "description": "Update {target}’s role to {role}? They will immediately receive {role} permissions in this wedding workspace.",
+      "confirm": "Update role"
+    },
+    "remove-member": {
+      "title": "Remove member?",
+      "description": "Are you sure you want to remove {target} from Aarav & Meera’s wedding workspace? They will lose access to all planning details.",
+      "confirm": "Remove member"
+    },
+    "revoke-invite": {
+      "title": "Revoke invitation?",
+      "description": "Revoke the pending invitation for {target}? The invitation link will no longer work.",
+      "confirm": "Revoke invitation"
+    },
+    "last-admin": {
+      "title": "Last Admin protection",
+      "description": "{target} is the only remaining Admin in this workspace. Assign another member as Admin before changing this role or removing them."
+    }
+  }
+}

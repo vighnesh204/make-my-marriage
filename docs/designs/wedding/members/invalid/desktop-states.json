@@ -1,0 +1,41 @@
+{
+  "expired": {
+    "mainIcon": "mail",
+    "badgeIcon": "schedule",
+    "heading": "This invitation has expired.",
+    "description": "Wedding workspace invitations are valid for 7 days. Please ask the wedding admin to send you a fresh invitation.",
+    "primaryCta": "Back to homepage",
+    "secondaryLink": "Sign in"
+  },
+  "invalid": {
+    "mainIcon": "mail",
+    "badgeIcon": "link_off",
+    "heading": "This invitation link isn't valid.",
+    "description": "The link may be incomplete or incorrect. Please check your invitation email or contact the person who invited you.",
+    "primaryCta": "Back to homepage"
+  },
+  "revoked": {
+    "mainIcon": "mail",
+    "badgeIcon": "block",
+    "heading": "This invitation is no longer available.",
+    "description": "The wedding admin has withdrawn this invitation. Please contact them if you believe this was a mistake.",
+    "primaryCta": "Back to homepage"
+  },
+  "accepted": {
+    "mainIcon": "mark_email_read",
+    "badgeIcon": "check_circle",
+    "heading": "This invitation has already been used.",
+    "description": "If you've already joined the wedding workspace, sign in to continue planning together.",
+    "primaryCta": "Sign in",
+    "secondaryLink": "Go to Wedding Overview",
+    "secondaryNote": "For authenticated members"
+  },
+  "error": {
+    "mainIcon": "cloud_off",
+    "badgeIcon": "refresh",
+    "heading": "Something didn't go as planned.",
+    "description": "We couldn't verify your invitation right now. Please try again in a moment.",
+    "primaryCta": "Try again",
+    "secondaryLink": "Back to homepage"
+  }
+}

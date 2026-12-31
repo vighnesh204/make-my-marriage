@@ -1,8 +1,8 @@
 {
   "projectId": "11104371800523081508",
   "title": "Make My Marriage Landing Page",
-  "updated": "2026-12-30T09:07:11.697650Z",
-  "retrieved": "2026-12-30T09:10:36.724Z",
+  "updated": "2026-12-30T15:56:52.598709Z",
+  "retrieved": "2026-12-31T04:32:06.168Z",
   "designSystems": [
     {
       "resource": "assets/608090cdb1ce4d11aa36096dbb301335",
@@ -610,6 +610,86 @@
         917
       ],
       "listed": false
+    },
+    {
+      "id": "6d001edf6f9e4a638820e8c92da6f00e",
+      "name": "16. Wedding Members Management — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1259
+      ],
+      "listed": true
+    },
+    {
+      "id": "4ef626159c584166b27f750a1fed50a7",
+      "name": "16. Wedding Members Management — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        1816
+      ],
+      "listed": true
+    },
+    {
+      "id": "9505b13995664f06b9e943f2d0bb87e3",
+      "name": "19. Member Invitation Acceptance — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1041
+      ],
+      "listed": true
+    },
+    {
+      "id": "812c48f7d3a04f66b33eab41a631d988",
+      "name": "19. Member Invitation Acceptance — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        941
+      ],
+      "listed": true
+    },
+    {
+      "id": "18df7afd65ef48d3b27731648b64e534",
+      "name": "20. Successfully Joined Wedding — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "60bf7f873ea646d4a368b7782513c0c3",
+      "name": "20. Successfully Joined Wedding — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
+    },
+    {
+      "id": "55fa03eb2a5b427a9f737bbd58d24f2a",
+      "name": "21. Invalid or Expired Invitation — Desktop",
+      "type": "DESIGN",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "listed": true
+    },
+    {
+      "id": "1431355511ab441cb785572b927f6fc7",
+      "name": "21. Invalid or Expired Invitation — Mobile",
+      "type": "DESIGN",
+      "canvas": [
+        390,
+        884
+      ],
+      "listed": true
     }
   ],
   "files": [
@@ -1031,6 +1111,160 @@
       "width": 382,
       "height": 512,
       "format": "jpeg"
+    },
+    {
+      "id": "6d001edf6f9e4a638820e8c92da6f00e",
+      "path": "wedding/members/management/desktop-reference.html",
+      "bytes": 25676,
+      "sha256": "347bda1114f15a34951d7a69c7516a245fc6247234bd752a42cdd4f571dc00c4",
+      "sourceBytes": 38183,
+      "removedAttributes": 38
+    },
+    {
+      "id": "6d001edf6f9e4a638820e8c92da6f00e",
+      "path": "wedding/members/management/desktop.png",
+      "bytes": 507335,
+      "sha256": "ff6aece8f8aa442ec13e762f739211e0b5a65b6185c60378852329a1eee2a410",
+      "width": 2560,
+      "height": 2518,
+      "format": "png"
+    },
+    {
+      "id": "6d001edf6f9e4a638820e8c92da6f00e",
+      "path": "wedding/members/management/desktop-states.json",
+      "bytes": 1279,
+      "sha256": "21167bc27b474d56a3006e04721a1e027c265cfa38f1433c2bdae69306627715"
+    },
+    {
+      "id": "4ef626159c584166b27f750a1fed50a7",
+      "path": "wedding/members/management/mobile-reference.html",
+      "bytes": 21104,
+      "sha256": "1d4d9d9ae8bbdb2192d5087e30482cea03a3d7c07795a1d6f5c554ccbc375940",
+      "sourceBytes": 30595,
+      "removedAttributes": 16
+    },
+    {
+      "id": "4ef626159c584166b27f750a1fed50a7",
+      "path": "wedding/members/management/mobile.png",
+      "bytes": 323899,
+      "sha256": "190d7d25d770288bf072ac26ace3c9a1589a7880d9914707d3cdd29a37e0684a",
+      "width": 780,
+      "height": 3632,
+      "format": "png"
+    },
+    {
+      "id": "9505b13995664f06b9e943f2d0bb87e3",
+      "path": "wedding/members/acceptance/desktop-reference.html",
+      "bytes": 10811,
+      "sha256": "dc4f10e98c501e6b28a93ee2c07314ef4f214d82b1089e80b1e297374dfa031a",
+      "sourceBytes": 18397,
+      "removedAttributes": 1
+    },
+    {
+      "id": "9505b13995664f06b9e943f2d0bb87e3",
+      "path": "wedding/members/acceptance/desktop.png",
+      "bytes": 258385,
+      "sha256": "aa37db0c1e2e692e59f55aaa054ee2bf8ac0da7696c118ae62f5bb522699c174",
+      "width": 2560,
+      "height": 2082,
+      "format": "png"
+    },
+    {
+      "id": "812c48f7d3a04f66b33eab41a631d988",
+      "path": "wedding/members/acceptance/mobile-reference.html",
+      "bytes": 9819,
+      "sha256": "2b1a0adb5f8b959a93c44cecaec5d2cf22e2d9661a82f9fbb0bde8df30cfec94",
+      "sourceBytes": 17279,
+      "removedAttributes": 1
+    },
+    {
+      "id": "812c48f7d3a04f66b33eab41a631d988",
+      "path": "wedding/members/acceptance/mobile.png",
+      "bytes": 167865,
+      "sha256": "357bec9b0aeb6ec5b0845bae4f0679d357579ba1622b97bb33b84bbf62b3f062",
+      "width": 780,
+      "height": 1922,
+      "format": "png"
+    },
+    {
+      "id": "18df7afd65ef48d3b27731648b64e534",
+      "path": "wedding/members/success/desktop-reference.html",
+      "bytes": 6743,
+      "sha256": "55304cc84e5f2fa8373e8dc3836b58756155bf121ca6f25e152b6f342b6f3b38",
+      "sourceBytes": 15910,
+      "removedAttributes": 3
+    },
+    {
+      "id": "18df7afd65ef48d3b27731648b64e534",
+      "path": "wedding/members/success/desktop.png",
+      "bytes": 2256130,
+      "sha256": "5ab80b51132fccc001c2b8e0e6c8d5101771d61ef4cef7292c1efe725810155b",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "60bf7f873ea646d4a368b7782513c0c3",
+      "path": "wedding/members/success/mobile-reference.html",
+      "bytes": 6069,
+      "sha256": "fafd5f1b98d7579af11c23b52f8b5ac58ee0f903a05a25b968ed96798b8df337",
+      "sourceBytes": 15340,
+      "removedAttributes": 8
+    },
+    {
+      "id": "60bf7f873ea646d4a368b7782513c0c3",
+      "path": "wedding/members/success/mobile.png",
+      "bytes": 466931,
+      "sha256": "1679a5fcff5548c899901f5e1163adb328f3d2fddef50123d0991891d619d751",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "55fa03eb2a5b427a9f737bbd58d24f2a",
+      "path": "wedding/members/invalid/desktop-reference.html",
+      "bytes": 4881,
+      "sha256": "788fb45ef7a36c3c2488f2263d45f2f3f16baf26939bf805ce8260a8fb9e75ad",
+      "sourceBytes": 16644,
+      "removedAttributes": 7
+    },
+    {
+      "id": "55fa03eb2a5b427a9f737bbd58d24f2a",
+      "path": "wedding/members/invalid/desktop.png",
+      "bytes": 181744,
+      "sha256": "ae2f8e0fd4767c3ea790d8a046759ff9d9efd64a885d21db75ffcdd0cf8df29d",
+      "width": 2560,
+      "height": 2048,
+      "format": "png"
+    },
+    {
+      "id": "55fa03eb2a5b427a9f737bbd58d24f2a",
+      "path": "wedding/members/invalid/desktop-states.json",
+      "bytes": 1591,
+      "sha256": "b03e579b48919b2ec2cafabf0bcd345df29b02a33e17640b963032c264122420"
+    },
+    {
+      "id": "1431355511ab441cb785572b927f6fc7",
+      "path": "wedding/members/invalid/mobile-reference.html",
+      "bytes": 4615,
+      "sha256": "b5d002e3bd0eb954139db7ec675bef355f65b2ed57c571d1c6873e3e4c416ab3",
+      "sourceBytes": 15950,
+      "removedAttributes": 3
+    },
+    {
+      "id": "1431355511ab441cb785572b927f6fc7",
+      "path": "wedding/members/invalid/mobile.png",
+      "bytes": 108882,
+      "sha256": "e609b0ce5222fdf2f1aade854bba21014ab61eb8bbbb28bc31b14dbb87bab1ff",
+      "width": 780,
+      "height": 1768,
+      "format": "png"
+    },
+    {
+      "id": "1431355511ab441cb785572b927f6fc7",
+      "path": "wedding/members/invalid/mobile-states.json",
+      "bytes": 1350,
+      "sha256": "f5ccb00531169be339c6c1fbb1f86f72b045796acce196f9c781964df3d4bbc9"
     }
   ]
 }

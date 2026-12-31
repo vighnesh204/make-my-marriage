@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 // Local limits only. Do not trust client-supplied forwarding headers.
 // The shared ceiling also bounds the number of per-identifier entries.
 const MINUTE = 60_000;
-export function createAuthLimiter() {
+export function createAuthLimiter(perIdentifier = 5) {
   let windowEnd = 0;
   let requests = 0;
   const attempts = new Map<string, number>();
@@ -23,7 +23,7 @@ export function createAuthLimiter() {
     const key = createHash("sha256").update(identifier).digest("hex");
     const count = (attempts.get(key) ?? 0) + 1;
     attempts.set(key, count);
-    return count <= 5;
+    return count <= perIdentifier;
   }
 
   return { allowRequest, allowAttempt };

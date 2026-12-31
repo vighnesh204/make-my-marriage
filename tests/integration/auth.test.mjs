@@ -12,13 +12,14 @@ const { User } = await import("@/modules/auth/user.model");
 const { Session } = await import("@/modules/auth/session.model");
 const { NextRequest } = await import("next/server");
 const { GET: me } = await import("@/app/api/auth/me/route");
+const { GET: listMembers } = await import("@/app/api/members/route");
 const { POST: logout } = await import("@/app/api/auth/logout/route");
 const { resolveSession } = await import("@/modules/auth/session.service");
 const { getMembershipContext } = await import("@/modules/members/membership.service");
 const { createSession } = await import("@/server/auth/session");
 const { authPath, postAuthDestination } = await import("@/modules/auth/navigation");
 const { accessFailure, requireAdmin, requireApiSession, requireWeddingMember } = await import("@/server/auth/authorization");
-const { guardAuthPage, getPageSession, requirePageSession, requireWeddingPage } = await import("@/server/auth/current-user");
+const { guardAuthPage, getPageSession, requirePageSession, requireWeddingPage, requireWorkspace } = await import("@/server/auth/current-user");
 const origin = "https://test.invalid";
 process.env.NEXT_PUBLIC_APP_URL = origin;
 process.env.MONGODB_URI = "mongodb://test.invalid/signup_test";
@@ -243,13 +244,21 @@ function mockSessionQueries(t, sessions, users) {
   });
 }
 
-function mockWeddingReads(t) {
+function mockWeddingReads(t, users = []) {
   const members = [];
   const weddings = [];
   const reads = [];
+  const aggregate = t.mock.fn((pipeline) => ({
+    toArray: async () => {
+      const { weddingId, role } = pipeline[0].$match;
+      return members.filter((row) => row.weddingId.equals(weddingId) && role.$in.includes(row.role))
+        .map((row) => ({ ...row, user: users.find((u) => u._id.equals(row.userId)) }))
+        .filter((row) => row.user);
+    },
+  }));
   t.mock.method(mongoose.connection, "collection", (name) => {
     if (name === "wedding_memberships") {
-      return { findOne: async ({ userId }, { projection }) => {
+      return { aggregate, findOne: async ({ userId }, { projection }) => {
         reads.push([name, projection]);
         return members.find((m) => m.userId.equals(userId)) ?? null;
       } };
@@ -261,7 +270,7 @@ function mockWeddingReads(t) {
       return weddings.find((w) => w._id.equals(filter._id) && !w.deletedAt) ?? null;
     } };
   });
-  return { members, weddings, reads };
+  return { members, weddings, reads, aggregate };
 }
 
 function sessionFixtures(t) {
@@ -276,7 +285,7 @@ function sessionFixtures(t) {
   }
   const token = issue();
   const remove = mockSessionQueries(t, sessions, users);
-  return { user, users, sessions, issue, token, remove, ...mockWeddingReads(t) };
+  return { user, users, sessions, issue, token, remove, ...mockWeddingReads(t, users) };
 }
 
 test("authorization, current user and celebration request only their scoped fields", async (t) => {
@@ -412,7 +421,7 @@ test("logout keeps the cookie on database failure and rejects a concurrent revoc
 });
 
 test("redirects only retain known destinations and never forward private parameters", () => {
-  for (const path of ["/create-wedding", "/celebration"]) assert.equal(postAuthDestination(path), path);
+  for (const path of ["/create-wedding", "/celebration", "/app/settings/members"]) assert.equal(postAuthDestination(path), path);
   for (const value of [undefined, null, ["/#workspace", "/"], "//example.invalid", "/\\example.invalid",
     "https://example.invalid", "javascript:alert(1)", "/%2Fexample.invalid", "%252F%252Fexample.invalid",
     "/login", "/signup", "/forgot-password", "/reset-password", "/api/auth/me", "/app", "/create-wedding?role=ADMIN",
@@ -494,4 +503,90 @@ test("database outages fail closed without login loops or private errors", async
   const response = await me(sessionRequest(token));
   assert.equal(response.status, 503);
   assert.ok(!response.headers.has("location") && !(await response.text()).includes("private detail"));
+});
+
+function memberRequest(token, search = "", headers = {}) {
+  return new NextRequest(origin + "/api/members" + search, {
+    headers: { ...headers, ...(token ? { cookie: "mmm_session=" + token } : {}) },
+  });
+}
+
+test("Admin and Manager see only their own wedding through a single projected member lookup", async (t) => {
+  const { user, users, members, weddings, aggregate, token } = sessionFixtures(t);
+  const id = () => new mongoose.Types.ObjectId();
+  const weddingId = id();
+  const other = id();
+  weddings.push({ _id: weddingId }, { _id: other });
+  const peer = { _id: id(), name: "Peer", email: "peer@example.invalid", passwordHash: "excluded" };
+  users.push(peer, { ...peer, _id: id(), name: "Foreign" });
+  const joinedAt = new Date();
+  members.push(
+    { _id: id(), userId: user._id, weddingId, role: "ADMIN", joinedAt },
+    { _id: id(), userId: peer._id, weddingId, role: "MANAGER", joinedAt },
+    { _id: id(), userId: users[2]._id, weddingId: other, role: "ADMIN", joinedAt },
+    { _id: id(), userId: id(), weddingId, role: "MANAGER", joinedAt },
+  );
+  for (const role of ["ADMIN", "MANAGER"]) {
+    members[0].role = role;
+    const response = await listMembers(memberRequest(token, "", { "x-wedding-id": other.toString(), "x-role": "ADMIN" }));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    assert.deepEqual(await response.json(), {
+      data: members.slice(0, 2).map((row, i) => ({
+        membershipId: row._id.toString(), role: row.role, joinedAt: joinedAt.toISOString(),
+        user: { id: users[i]._id.toString(), name: users[i].name, email: users[i].email },
+      })),
+    });
+    const scope = await withPageToken(token, requireWorkspace);
+    assert.equal(scope.member.role, role);
+    assert.ok(scope.member.weddingId.equals(weddingId));
+  }
+  assert.equal((await listMembers(memberRequest(token, "?weddingId=" + other))).status, 400);
+  assert.equal(aggregate.mock.callCount(), 2);
+  const [pipeline] = aggregate.mock.calls[0].arguments;
+  assert.ok(pipeline[0].$match.weddingId.equals(weddingId));
+  assert.deepEqual(pipeline.find((stage) => stage.$lookup).$lookup, {
+    from: "users", localField: "userId", foreignField: "_id",
+    pipeline: [{ $project: { _id: 1, name: 1, email: 1 } }], as: "user",
+  });
+  assert.deepEqual(pipeline.at(-1).$project, { _id: 1, role: 1, joinedAt: 1, user: 1 });
+  aggregate.mock.mockImplementationOnce(() => { throw new Error("private data"); });
+  const failed = await listMembers(memberRequest(token));
+  assert.equal(failed.status, 503);
+  assert.ok(!(await failed.text()).includes("private data"));
+});
+
+test("missing, invalid and expired sessions never reach the member list", async (t) => {
+  const { token, sessions, aggregate, reads } = sessionFixtures(t);
+  sessions[0].expiresAt = new Date(0);
+  for (const cookie of [undefined, "malformed", "x".repeat(43), token]) {
+    const response = await listMembers(memberRequest(cookie));
+    assert.equal(response.status, 401);
+    assert.equal((await response.json()).error.code, "UNAUTHENTICATED");
+    await assert.rejects(withPageToken(cookie, requireWorkspace), { destination: "/login?next=%2Fapp%2Fsettings%2Fmembers" });
+  }
+  assert.equal(aggregate.mock.callCount(), 0);
+  assert.deepEqual(reads, []);
+});
+
+test("absent, orphaned, archived, invalid and removed memberships cannot list members", async (t) => {
+  const { token, user, members, weddings, aggregate } = sessionFixtures(t);
+  async function denied(destination) {
+    const response = await listMembers(memberRequest(token));
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).error.code, "FORBIDDEN");
+    await assert.rejects(withPageToken(token, requireWorkspace), { destination });
+  }
+  await denied("/create-wedding");
+  const weddingId = new mongoose.Types.ObjectId();
+  members.push({ _id: new mongoose.Types.ObjectId(), userId: user._id, weddingId, role: "MANAGER" });
+  await denied("/celebration");
+  weddings.push({ _id: weddingId, deletedAt: new Date() });
+  await denied("/celebration");
+  weddings[0].deletedAt = null;
+  members[0].role = "GUEST";
+  await denied("/celebration");
+  members.pop();
+  await denied("/create-wedding");
+  assert.equal(aggregate.mock.callCount(), 0);
 });

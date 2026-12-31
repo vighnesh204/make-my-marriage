@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'">
+
+<title>Invitation Status — Make My Marriage</title>
+
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col justify-between antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<main class="flex-1 flex flex-col items-center justify-center px-margin-mobile md:px-margin py-space-xl">
+
+<header class="mb-space-xl flex flex-col items-center gap-space-sm">
+<a class="inline-flex items-center gap-space-sm group focus:outline-none">
+<span class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary group-hover:border-secondary transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">favorite</span>
+</span>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">Make My Marriage</span>
+</a>
+</header>
+
+<section aria-live="polite" class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg md:p-space-xl text-center">
+
+<div class="mx-auto mb-space-lg relative w-20 h-20 flex items-center justify-center">
+
+<div class="w-20 h-20 rounded-full bg-surface-container-low border border-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" id="state-main-icon">mail</span>
+</div>
+
+<div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-surface-container-lowest border border-secondary-fixed-dim flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" id="state-badge-icon">schedule</span>
+</div>
+</div>
+
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-space-md" id="state-heading">
+        This invitation has expired.
+      </h1>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto mb-space-xl" id="state-description">
+        Wedding workspace invitations are valid for 7 days. Please ask the wedding admin to send you a fresh invitation.
+      </p>
+
+<div class="flex flex-col items-center gap-space-md">
+<a class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-200" id="state-primary-cta">
+          Back to homepage
+        </a>
+<div class="flex flex-col items-center gap-space-xs" id="state-secondary-wrapper">
+<a class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-primary-container font-label-lg text-label-lg hover:bg-primary-fixed/40 transition-colors duration-200" id="state-secondary-link">
+            Sign in
+          </a>
+<p class="hidden font-body-sm text-body-sm text-on-surface-variant" id="state-secondary-note">
+            Already signed in?
+          </p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="w-full border-t border-outline-variant bg-surface-container-low/70 py-space-md px-margin-mobile md:px-margin">
+<div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mr-space-xs">Preview State:</span>
+<button class="preview-btn px-3 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-primary-container text-on-primary" data-state="expired" type="button">
+        1. Expired
+      </button>
+<button class="preview-btn px-3 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-high" data-state="invalid" type="button">
+        2. Invalid Link
+      </button>
+<button class="preview-btn px-3 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-high" data-state="revoked" type="button">
+        3. Revoked
+      </button>
+<button class="preview-btn px-3 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-high" data-state="accepted" type="button">
+        4. Already Accepted
+      </button>
+<button class="preview-btn px-3 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-high" data-state="error" type="button">
+        5. Temporary Error
+      </button>
+</div>
+</footer>
+
+</body></html>

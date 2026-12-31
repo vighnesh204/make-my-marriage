@@ -7,9 +7,10 @@ export function installRecoveryDatabase() {
   const tokens = [];
   const weddings = [];
   const members = [];
-  const tables = [users, sessions, tokens, weddings, members];
+  const invitations = [];
+  const tables = [users, sessions, tokens, weddings, members, invitations];
   const db = mongoose.connection;
-  const fixtures = { users, sessions, tokens, weddings, members, failRevocation: false };
+  const fixtures = { users, sessions, tokens, weddings, members, invitations, failRevocation: false };
   mongoose.connect = async () => mongoose;
   db.transaction = async (work) => {
     const snapshots = tables.map((rows) => rows.map((row) => ({ ...row })));
@@ -34,6 +35,7 @@ export function installRecoveryDatabase() {
     switch (model.modelName) {
       case "Wedding": return weddings;
       case "WeddingMembership": return members;
+      case "WeddingMemberInvitation": return invitations;
       case "User": return users;
       case "Session": return sessions;
       case "PasswordResetToken": return tokens;
@@ -45,6 +47,7 @@ export function installRecoveryDatabase() {
       if (value?.$in) return value.$in.includes(record[key]);
       if (value?.$type === "objectId") return record[key] instanceof mongoose.Types.ObjectId;
       if (value?.$gt) return record[key] > value.$gt;
+      if (value?.$lte) return record[key] <= value.$lte;
       if (value instanceof mongoose.Types.ObjectId) return value.equals(record[key]);
       if (value === null) return record[key] == null;
       return value === record[key];
@@ -53,6 +56,15 @@ export function installRecoveryDatabase() {
   mongoose.Model.init = async function () { return this; };
   mongoose.Model.prototype.save = async function (options) {
     const table = rows(this.constructor);
+    if (table === invitations) {
+      if (!options?.session?.fixture) throw new Error("Expected transaction");
+      await this.validate();
+      if (table.some((row) => row.weddingId.equals(this.weddingId) &&
+          row.emailNormalized === this.emailNormalized && row.status === "PENDING")) {
+        throw Object.assign(new Error("Duplicate"), { code: 11000, keyPattern: { weddingId: 1, emailNormalized: 1 } });
+      }
+      this.createdAt = new Date();
+    }
     if (table === weddings || table === members) {
       if (!options?.session?.fixture) throw new Error("Expected transaction");
       await this.validate();
@@ -71,12 +83,25 @@ export function installRecoveryDatabase() {
     const [first] = found;
     const changes = this.getUpdate()?.$set;
     switch (this.op) {
+      case "countDocuments": return found.length;
+      case "find": {
+        const { skip = 0, limit = found.length } = this.getOptions();
+        return found.sort((a, b) => b.createdAt - a.createdAt || b._id.toString().localeCompare(a._id.toString()))
+          .slice(skip, skip + limit);
+      }
       case "findOne": return first ? { ...first } : null;
       case "findOneAndUpdate":
         if (!first) return null;
         Object.assign(first, changes);
         return { ...first };
       case "updateOne":
+        if (records === weddings) {
+          if (!this.getOptions().session?.fixture || this.getUpdate().$inc?.__v !== 1) {
+            throw new Error("Expected transactional wedding version increment");
+          }
+          if (first) first.__v = (first.__v ?? 0) + 1;
+          return { matchedCount: found.length, modifiedCount: found.length };
+        }
         if (first) Object.assign(first, changes);
         return { matchedCount: first ? 1 : 0 };
       case "updateMany":

@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { onSessionChange } from "@/modules/auth/session-events";
+import { authPath, type AuthDestination } from "@/modules/auth/navigation";
 
-type PageIdentity = { userId: string; expiresAt: number; weddingId?: string };
+type PageIdentity = {
+  userId: string; expiresAt: number; weddingId?: string; role?: "ADMIN" | "MANAGER"; destination: AuthDestination;
+};
 type State = "active" | "checking" | "expired" | "unavailable" | "changed";
 
-export function useOnboardingSession({ userId, expiresAt, weddingId }: PageIdentity) {
+export function useWeddingSession({ userId, expiresAt, weddingId, role, destination }: PageIdentity) {
   const [state, setState] = useState<State>("active");
   const pending = useRef<AbortController | null>(null);
 
@@ -14,8 +17,8 @@ export function useOnboardingSession({ userId, expiresAt, weddingId }: PageIdent
     pending.current?.abort();
     pending.current = null;
     setState(reason);
-    if (reason === "expired" && weddingId) window.location.replace("/login?next=%2Fcelebration");
-  }, [weddingId]);
+    if (reason === "expired" && weddingId) window.location.replace(authPath("login", destination));
+  }, [destination, weddingId]);
 
   const verify = useCallback(async () => {
     pending.current?.abort();
@@ -28,7 +31,13 @@ export function useOnboardingSession({ userId, expiresAt, weddingId }: PageIdent
       if (!response.ok) return setState("unavailable");
       const { data } = await response.json();
       if (controller.signal.aborted) return;
-      if (data?.user?.id !== userId || data.wedding?.id !== weddingId) return lock("changed");
+      if (data?.user?.id !== userId) return lock("changed");
+      if (data.wedding?.id !== weddingId || (role && data.membership?.role !== role)) {
+        lock("changed");
+        // Re-enter through server guards with fresh permissions. Keep draft handling separate.
+        if (weddingId) window.location.reload();
+        return;
+      }
       setState("active");
       return true;
     } catch {
@@ -36,13 +45,13 @@ export function useOnboardingSession({ userId, expiresAt, weddingId }: PageIdent
     } finally {
       if (pending.current === controller) pending.current = null;
     }
-  }, [lock, userId, weddingId]);
+  }, [lock, userId, weddingId, role]);
 
   useEffect(() => {
     const unsubscribe = onSessionChange((change) => {
       if (change === "logout") {
         lock("changed");
-        window.location.replace(weddingId ? "/login?next=%2Fcelebration" : "/login?next=%2Fcreate-wedding");
+        window.location.replace(authPath("login", destination));
       } else {
         setState("checking");
         void verify();
@@ -70,7 +79,7 @@ export function useOnboardingSession({ userId, expiresAt, weddingId }: PageIdent
       window.removeEventListener("focus", resume);
       document.removeEventListener("visibilitychange", resume);
     };
-  }, [expiresAt, lock, verify, weddingId]);
+  }, [expiresAt, lock, verify, destination]);
 
   return { state, verify, lock };
 }
@@ -95,8 +104,8 @@ export function SessionNotice({ state, verify }: { state: State; verify: () => v
   return <p role="status" className="col-span-full text-center">Checking your session…</p>;
 }
 
-export function CelebrationSession({ children, ...identity }: PageIdentity & { children: ReactNode }) {
-  const session = useOnboardingSession(identity);
+export function WeddingSession({ children, ...identity }: PageIdentity & { children: ReactNode }) {
+  const session = useWeddingSession(identity);
   return session.state === "active" ? children : (
     <main className="grid min-h-svh place-content-center p-6"><SessionNotice {...session} /></main>
   );

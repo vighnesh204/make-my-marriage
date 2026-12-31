@@ -54,3 +54,35 @@ The 2026-12-30 export includes desktop and mobile screenshots and sanitized HTML
 | 17. Empty Wedding Dashboard, reference only | [1280 × 1841](wedding/empty-dashboard/desktop.png) · [HTML](wedding/empty-dashboard/desktop-reference.html) | [390 × 2235](wedding/empty-dashboard/mobile.png) · [HTML](wedding/empty-dashboard/mobile-reference.html) |
 
 Both creation frames use the same [portrait](wedding/creation/portrait-desktop.jpg). The app serves a local copy and the working homepage monogram. Preview-state controls belong to the design tool. The celebration screenshots capture an early animation frame, so use the HTML to inspect the complete text and layout. The app uses the saved wedding and a **View wedding details** disclosure until the planning dashboard exists.
+
+## Wedding members and invitations
+
+The 2026-12-31 Stitch export includes eight original screenshots and eight sanitized HTML files. Use the named desktop and mobile pair for Screen 16. The older unqualified Screen 16 remains in the project inventory. Dimensions below are canvas sizes in CSS pixels.
+
+| Screen | Desktop | Mobile |
+| --- | --- | --- |
+| 16. Wedding Members Management | [1280 × 1259](wedding/members/management/desktop.png) · [HTML](wedding/members/management/desktop-reference.html) | [390 × 1816](wedding/members/management/mobile.png) · [HTML](wedding/members/management/mobile-reference.html) |
+| 19. Member Invitation Acceptance | [1280 × 1041](wedding/members/acceptance/desktop.png) · [HTML](wedding/members/acceptance/desktop-reference.html) | [390 × 941](wedding/members/acceptance/mobile.png) · [HTML](wedding/members/acceptance/mobile-reference.html) |
+| 20. Successfully Joined Wedding | [1280 × 1024](wedding/members/success/desktop.png) · [HTML](wedding/members/success/desktop-reference.html) | [390 × 884](wedding/members/success/mobile.png) · [HTML](wedding/members/success/mobile-reference.html) |
+| 21. Invalid or Expired Invitation | [1280 × 1024](wedding/members/invalid/desktop.png) · [HTML](wedding/members/invalid/desktop-reference.html) | [390 × 884](wedding/members/invalid/mobile.png) · [HTML](wedding/members/invalid/mobile-reference.html) |
+
+### Interaction references
+
+Stitch embeds alternate states inside the frames. It provides one screenshot per frame. The HTML preserves hidden markup. The JSON files preserve script-defined labels and dialog copy without executable code. Omit all preview controls, sample identities and placeholder links from the product.
+
+| Screen | Available states and layout guidance |
+| --- | --- |
+| 16 | Desktop rows, Admin and read-only Manager views, no pending invitations, invitation sent, role change, removal, revocation and last-Admin warning. See [desktop state text](wedding/members/management/desktop-states.json). Mobile uses cards, a drawer and action menus. Adapt the desktop states and dialogs to mobile. |
+| 19 | Both HTML files contain six `data-state` panels for signed out, matching account, wrong email, another wedding, accepting and retry. Use the actual role for Admin invitations too. |
+| 20 | Both frames show the welcome, countdown and Wedding Overview action. Retain the inline SVG ornaments and respect reduced motion. Read personalized details from the authenticated membership and wedding after acceptance. |
+| 21 | Expired, invalid, revoked, already accepted and temporary verification failure. See [desktop copy](wedding/members/invalid/desktop-states.json) and [mobile copy](wedding/members/invalid/mobile-states.json). Offer Overview only to a verified member of that wedding on either device. |
+
+The logo on 19 and 20 is broken in the screenshots and its image URL redirects to Google sign-in. Screen 21 uses a heart. Reuse the [local monogram](authentication/signup/monogram.svg) across all three, the existing wine and ivory palette, Instrument Serif and Manrope. Screen 16 uses initials. The decorative paths on 20 are in the HTML. No additional photographs are required.
+
+### V1 implementation notes
+
+- **Access** — [PRD §§4 and 9.4](../PRD.md), [API §§21–28](../API_DESIGN.md) and [architecture](../CODEBASE_ARCHITECTURE.md) allow both roles to see active members. Only Admins see pending invitations, counts and management actions. Support multiple Admins. Block self-removal and self-role changes in the UI and on the server. Protect the final Admin during concurrent changes.
+- **Invitations** — Default to Manager, expire after seven days and use the existing simulated mailbox for development. Defer resend. Allow a fresh invitation after expiry. Under [database §§28–30](../DATABASE_DESIGN.md), an expired pending record can still occupy the unique slot. Retire it atomically when replacing it. Show only active invitations as pending.
+- **Acceptance** — Preserve the invitation through Login, Signup and account switching. Require the matching normalized email and no existing membership. Remove the mobile suggestion to leave a wedding. API §25 does not show inviter, location or expiry in its example. Omit unavailable details unless the public projection is approved. Mask the invited address. Align revoked-link handling with API §26 before exposing a distinct reason. Accept once, show 20, then offer Wedding Overview through the existing protected `/celebration` route until a dedicated overview exists.
+- **Missing states** — Reuse inline feedback for invalid email, duplicate or existing members, pending submissions and failed writes. Provide loading, retry and lost-access states for the member list. Keep dialogs keyboard accessible and restore focus on close.
+- **Phase 8B** — Start with protected `/app/settings/members`, scoped `GET /api/members`, active members, role labels and a current-user marker. Limit sidebar and drawer links to Wedding Overview, Wedding Members and Logout. Omit Quick Add, Preview Website and unbuilt destinations. Add invitation and role controls when their operations work.

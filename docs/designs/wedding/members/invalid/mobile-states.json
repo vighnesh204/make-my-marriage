@@ -1,0 +1,34 @@
+{
+  "expired": {
+    "icon": "schedule",
+    "heading": "This invitation has expired.",
+    "description": "Wedding workspace invitations are valid for 7 days. Please ask the wedding admin to send you a fresh invitation.",
+    "primaryText": "Back to homepage",
+    "secondaryText": "Sign in"
+  },
+  "invalid": {
+    "icon": "link_off",
+    "heading": "This invitation link isn't valid.",
+    "description": "The link may be incomplete or incorrect. Please check your invitation email or contact the person who invited you.",
+    "primaryText": "Back to homepage"
+  },
+  "revoked": {
+    "icon": "do_not_disturb_on",
+    "heading": "This invitation is no longer available.",
+    "description": "The wedding admin has withdrawn this invitation. Please contact them if you believe this was a mistake.",
+    "primaryText": "Back to homepage"
+  },
+  "accepted": {
+    "icon": "check_circle",
+    "heading": "This invitation has already been used.",
+    "description": "If you've already joined the wedding workspace, sign in to continue planning together.",
+    "primaryText": "Sign in"
+  },
+  "error": {
+    "icon": "refresh",
+    "heading": "Something didn't go as planned.",
+    "description": "We couldn't verify your invitation right now. Please try again in a moment.",
+    "primaryText": "Try again",
+    "secondaryText": "Back to homepage"
+  }
+}

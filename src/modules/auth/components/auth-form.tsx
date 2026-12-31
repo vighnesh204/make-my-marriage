@@ -76,6 +76,7 @@ export function AuthForm({ mode, destination, onSignedIn }: {
       </h1>
       <p className="mb-8 text-sm leading-[1.57] text-copy lg:mb-7">
         {onSignedIn ? "Your session expired. Sign in with the same account to resume your draft in this tab."
+          : destination === "/member-invitations" ? "Use the email that received the invitation. You’ll review it before joining."
           : isLogin ? "Your wedding plans are right where you left them." : "Your entire wedding, beautifully organized in one shared space."}
       </p>
       <form
@@ -121,7 +122,7 @@ export function AuthForm({ mode, destination, onSignedIn }: {
       {!onSignedIn && <p className="mt-8 text-center text-sm text-copy lg:absolute lg:bottom-7 lg:mt-0 lg:text-left">
         {isLogin ? "New to Make My Marriage?" : "Already have an account?"}{" "}
         <Link className="inline-block font-semibold text-primary underline-offset-4 hover:underline" href={authPath(isLogin ? "signup" : "login", destination)}>
-          {isLogin ? "Start planning" : "Sign in"}
+          {isLogin ? (destination === "/member-invitations" ? "Create an account" : "Start planning") : "Sign in"}
         </Link>
       </p>}
     </>

@@ -8,7 +8,7 @@ import { AuthForm } from "@/modules/auth/components/auth-form";
 import { formatWeddingDate } from "../wedding-date";
 import { createWeddingSchema, defaultTimeZone, weddingErrors, type WeddingErrors } from "../wedding.schema";
 import { Countdown } from "./countdown";
-import { SessionNotice, useOnboardingSession } from "./onboarding-session";
+import { SessionNotice, useWeddingSession } from "./wedding-session";
 import { WeddingIcon, type WeddingIconName } from "./wedding-icon";
 
 const zones = [
@@ -53,7 +53,7 @@ export function WeddingForm({ userId, expiresAt, initialTime }: {
   userId: string; expiresAt: number; initialTime: number;
 }) {
   const router = useRouter();
-  const session = useOnboardingSession({ userId, expiresAt });
+  const session = useWeddingSession({ userId, expiresAt, destination: "/create-wedding" });
   const [draft, setDraft] = useState(emptyForm);
   const [errors, setErrors] = useState<WeddingErrors>({});
   const [message, setMessage] = useState("");

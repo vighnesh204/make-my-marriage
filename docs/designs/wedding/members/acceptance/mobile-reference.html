@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'">
+
+<title>Invitation — Make My Marriage</title>
+
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-between antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<main class="w-full max-w-[420px] mx-auto px-margin-mobile pt-space-lg pb-28 flex-1 flex flex-col justify-center">
+
+<header class="flex items-center justify-center gap-2.5 mb-space-lg">
+<img alt="Make My Marriage Logo" class="w-7 h-7 rounded-lg object-cover border border-outline-variant"/>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">Make My Marriage</span>
+</header>
+
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card-shadow">
+
+<div class="flex justify-center mb-space-md">
+<div class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[22px]">mail</span>
+</div>
+</div>
+
+<div class="text-center mb-space-lg">
+<p class="font-label-sm text-label-sm text-secondary tracking-widest mb-space-xs">
+          WEDDING WORKSPACE INVITATION
+        </p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-space-sm">
+          You're invited to plan something special.
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Meera has invited you to help plan their wedding.
+        </p>
+</div>
+
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-space-md text-center mb-space-lg">
+<p class="font-headline-md text-headline-md text-primary mb-1">
+          Aarav &amp; Meera
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-center gap-1.5">
+<span>14 February 2027</span>
+<span class="text-secondary">·</span>
+<span>Pune, Maharashtra</span>
+</p>
+</div>
+
+<hr class="border-outline-variant mb-space-lg"/>
+
+<div class="mb-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">YOUR ROLE</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">
+            Manager
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          You can help organize events, manage tasks, coordinate guests and collaborate with the wedding team.
+        </p>
+</div>
+
+<div class="bg-surface border border-outline-variant rounded-lg px-3.5 py-2.5 mb-space-lg space-y-1">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">alternate_email</span>
+<span>Invited email: <strong class="font-semibold text-on-surface">k*****@example.com</strong></span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span>Invitation expires in 5 days.</span>
+</div>
+</div>
+
+<div id="state-container">
+
+<div class="space-y-2.5" data-state="signed-out">
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Sign in to accept
+          </button>
+<button class="w-full min-h-[44px] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-outline-variant font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Create an account
+          </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center pt-1">
+            Use the email address that received this invitation.
+          </p>
+</div>
+
+<div class="hidden space-y-2.5" data-state="signed-in-match">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant mb-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Signed in as <strong class="text-on-surface">k*****@example.com</strong></span>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Accept invitation
+          </button>
+<button class="w-full min-h-[44px] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-outline-variant font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Switch account
+          </button>
+</div>
+
+<div class="hidden space-y-3" data-state="wrong-email">
+<div class="p-3 rounded-lg bg-secondary-container/40 border border-secondary-fixed-dim flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">info</span>
+<div class="font-body-sm text-body-sm text-on-secondary-fixed-variant">
+<p class="font-semibold text-on-secondary-fixed">Signed in with a different email</p>
+<p>You are currently signed in as <span class="font-medium">alex@example.com</span>. Please switch to the invited email to accept.</p>
+</div>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Switch account
+          </button>
+</div>
+
+<div class="hidden space-y-3" data-state="already-member">
+<div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">group</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+<p class="font-semibold text-on-surface">Already part of a wedding workspace</p>
+<p>Your account is currently linked to another wedding. Switch accounts or leave your current workspace to join Aarav &amp; Meera.</p>
+</div>
+</div>
+<button class="w-full min-h-[44px] bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-outline-variant font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Switch account
+          </button>
+</div>
+
+<div class="hidden space-y-2.5" data-state="loading">
+<button class="w-full min-h-[44px] bg-primary-container/80 text-on-primary font-label-lg text-label-lg rounded-xl px-5 py-2.5 flex items-center justify-center gap-2 cursor-not-allowed" disabled="" type="button">
+<span class="w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin"></span>
+<span>Accepting invitation...</span>
+</button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+            Setting up your workspace access.
+          </p>
+</div>
+
+<div class="hidden space-y-3" data-state="error">
+<div class="p-3 rounded-lg bg-error-container border border-error/20 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-error-container shrink-0 mt-0.5">error</span>
+<div class="font-body-sm text-body-sm text-on-error-container">
+<p class="font-semibold">Unable to accept invitation</p>
+<p>A temporary connection issue occurred. Please try again.</p>
+</div>
+</div>
+<button class="w-full min-h-[44px] bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl px-5 py-2.5 transition-colors active:scale-[0.99]" type="button">
+            Retry acceptance
+          </button>
+</div>
+</div>
+</section>
+</main>
+
+<nav aria-label="State preview switcher" class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-sm border-t border-outline-variant py-2.5 px-3 z-20">
+<div class="max-w-[420px] mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-colors" data-target="signed-out" type="button">
+        Signed Out
+      </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-target="signed-in-match" type="button">
+        Signed In
+      </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-target="wrong-email" type="button">
+        Wrong Email
+      </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-target="already-member" type="button">
+        Other Wedding
+      </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-target="loading" type="button">
+        Loading
+      </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" data-target="error" type="button">
+        Error
+      </button>
+</div>
+</nav>
+
+</body></html>

@@ -1,5 +1,5 @@
 import "server-only";
-import { Types } from "mongoose";
+import { Types, type ClientSession } from "mongoose";
 import { createGalleryToken } from "@/modules/gallery/gallery-token";
 import { addFirstAdmin, hasMembership } from "@/modules/members/membership.repository";
 import { WeddingMembership } from "@/modules/members/wedding-membership.model";
@@ -36,12 +36,21 @@ const projections = {
 
 export type WeddingView = keyof WeddingViews;
 
-export async function findActiveWedding<View extends WeddingView>(weddingId: Types.ObjectId, view: View) {
+export async function findActiveWedding<View extends WeddingView>(weddingId: Types.ObjectId, view: View, session?: ClientSession) {
   const db = await connectDatabase();
   return db.collection("weddings").findOne<WeddingViews[View]>(
     { _id: weddingId, deletedAt: null },
-    { projection: projections[view] },
+    { projection: projections[view], session },
   );
+}
+
+// Force a real write on the shared wedding using Mongoose's existing version key.
+// Keep the couple's wedding-edit timestamp independent of access changes.
+export async function lockActiveWedding(weddingId: Types.ObjectId, session: ClientSession) {
+  const result = await Wedding.updateOne(
+    { _id: weddingId, deletedAt: null }, { $inc: { __v: 1 } }, { session, timestamps: false },
+  );
+  return result.modifiedCount === 1;
 }
 
 export async function insertWedding(userId: Types.ObjectId, input: WeddingInput, slug: string) {

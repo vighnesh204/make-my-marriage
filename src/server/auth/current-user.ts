@@ -1,6 +1,8 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
+import { getMembershipContext } from "@/modules/members/membership.service";
 import { authPath, postAuthDestination } from "@/modules/auth/navigation";
 import type { PageSession } from "@/modules/auth/auth.types";
 import { resolveSession } from "@/modules/auth/session.service";
@@ -53,3 +55,15 @@ export async function requireWeddingPage(next: string, access: "member" | "admin
     throw new Error("Wedding access is temporarily unavailable.");
   }
 }
+
+// Each protected page checks access even when Next reuses a mounted layout.
+// React shares this lookup only within the current server render.
+export const requireWorkspace = cache(async () => {
+  const session = await requirePageSession("/app/settings/members");
+  const context = await getMembershipContext(session.userId, "summary").catch(() => {
+    throw new Error("Wedding access is temporarily unavailable.");
+  });
+  if (context.status === "none") redirect("/create-wedding");
+  if (context.status === "unavailable") redirect("/celebration");
+  return { user: session.user, expiresAt: session.expiresAt, member: context.member, wedding: context.wedding };
+});

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'">
+
+<title>Make My Marriage — Invitation Status</title>
+
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-between antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<header class="w-full pt-8 pb-4 px-margin-mobile flex justify-center items-center">
+<a class="inline-flex items-center gap-2.5 group focus:outline-none">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+</span>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">Make My Marriage</span>
+</a>
+</header>
+
+<main class="flex-1 flex items-center justify-center px-margin-mobile py-space-lg">
+<div class="w-full max-w-[358px] mx-auto">
+<section aria-live="polite" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg ambient-card-shadow text-center">
+
+<div class="flex justify-center mb-6">
+<div class="relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="material-symbols-outlined text-[34px] text-primary" data-icon="mail">mail</span>
+<span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-surface-container-lowest border border-secondary-fixed-dim flex items-center justify-center shadow-sm" id="status-badge">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="schedule" id="status-badge-icon">schedule</span>
+</span>
+</div>
+</div>
+
+<div class="w-10 h-px bg-secondary-fixed-dim mx-auto mb-5"></div>
+
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-3" id="state-heading">
+          This invitation has expired.
+        </h1>
+
+<p class="font-body-md text-body-md text-on-surface-variant mb-7" id="state-description">
+          Wedding workspace invitations are valid for 7 days. Please ask the wedding admin to send you a fresh invitation.
+        </p>
+
+<div class="flex flex-col gap-3">
+<a class="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center transition-all duration-200 hover:bg-primary active:scale-95" id="state-primary-cta">
+            Back to homepage
+          </a>
+<a class="w-full min-h-[40px] px-4 py-2 rounded-xl font-label-md text-label-md text-primary-container inline-flex items-center justify-center transition-colors duration-200 hover:bg-surface-container-low" id="state-secondary-link">
+            Sign in
+          </a>
+</div>
+</section>
+</div>
+</main>
+
+<footer class="w-full pb-5 pt-2 px-margin-mobile">
+<div class="max-w-[390px] mx-auto">
+<p class="font-label-sm text-label-sm text-outline text-center mb-2">Preview invitation states</p>
+<div aria-label="Invitation state preview" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 bg-surface-container-low border border-outline-variant rounded-full" role="tablist">
+<button aria-selected="true" class="state-tab shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary transition-all duration-200" data-state="expired" role="tab" type="button">
+          Expired
+        </button>
+<button aria-selected="false" class="state-tab shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-state="invalid" role="tab" type="button">
+          Invalid Link
+        </button>
+<button aria-selected="false" class="state-tab shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-state="revoked" role="tab" type="button">
+          Revoked
+        </button>
+<button aria-selected="false" class="state-tab shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-state="accepted" role="tab" type="button">
+          Already Accepted
+        </button>
+<button aria-selected="false" class="state-tab shrink-0 px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-state="error" role="tab" type="button">
+          Temporary Error
+        </button>
+</div>
+</div>
+</footer>
+
+</body></html>
